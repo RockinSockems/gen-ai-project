@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://d2e05os0hwf3k" path="res://Art/Tilemap/godot_level_tileset.svg" id="1_u52ul"]
 [ext_resource type="PackedScene" uid="uid://c3ae2x5mwevpo" path="res://player.tscn" id="2_vonw3"]
+[ext_resource type="PackedScene" uid="uid://dnqbp0gi63a25" path="res://patrol_enemy.tscn" id="3_oi3di"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vonw3"]
 texture = ExtResource("1_u52ul")
@@ -87,7 +88,8 @@ texture = ExtResource("1_u52ul")
 7:7/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_dldsr"]
-physics_layer_0/collision_layer = 1
+physics_layer_0/collision_layer = 3
+physics_layer_0/collision_mask = 3
 sources/0 = SubResource("TileSetAtlasSource_vonw3")
 
 [node name="LevelRoot" type="Node2D" unique_id=2030895170]
@@ -98,4 +100,14 @@ tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAEAAAAAAAIAAAAAAAE
 tile_set = SubResource("TileSet_dldsr")
 
 [node name="Player" parent="." unique_id=1516480635 instance=ExtResource("2_vonw3")]
-position = Vector2(111, 464)
+position = Vector2(100, 480)
+
+[node name="patrolEnemy" parent="." unique_id=204770301 groups=["Enemies"] instance=ExtResource("3_oi3di")]
+position = Vector2(320, 594)
+collision_layer = 2
+collision_mask = 2
+
+[node name="patrolEnemy2" parent="." unique_id=1084445637 groups=["Enemies"] instance=ExtResource("3_oi3di")]
+position = Vector2(569, 444)
+collision_layer = 2
+collision_mask = 2
