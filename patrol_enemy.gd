@@ -1,0 +1,34 @@
+extends CharacterBody2D
+
+
+@export var speed: float = 300.0
+var direction: int = 1
+var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
+const JUMP_VELOCITY = -400.0
+
+@onready var floor_checker: RayCast2D = $FloorChecker
+#@onready var sprite: Sprite2D = $AnimatedSprite2D
+
+
+func _physics_process(delta: float) -> void:
+	# Add the gravity.
+	if not is_on_floor():
+		velocity.y += gravity * delta
+
+	# Turn around if the raycast stops hitting the floor or if we hit a wall
+	if is_on_floor() and (not floor_checker.is_colliding() or is_on_wall()):
+		flip()
+
+	# Move the enemy
+	velocity.x = direction * speed
+	
+	move_and_slide()
+	
+func flip() -> void:
+	direction *= -1
+	
+	#Flip the sprite
+	$AnimatedSprite2D.flip_h = (direction == -1)
+	
+	# Move the raycast to the other side of the enemy
+	floor_checker.position.x = abs(floor_checker.position.x) * direction
