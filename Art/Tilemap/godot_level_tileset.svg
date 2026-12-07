@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" shape-rendering="crispEdges">
+  <title>16 by 16 sci-fi platformer tileset atlas</title>
+  <desc>Transparent 8 by 8 pixel-art tileset in navy, cyan, teal, and amber. Tile size is 16 pixels.</desc>
+  <defs>
+    <g id="terrain-top-left">
+      <path fill="#102b4d" d="M4 0h12v16H0V4h4z"/><path fill="#17466f" d="M4 4h12v12H4z"/><path fill="#16c6d1" d="M4 3h12v2H4zM2 5h2v11H2z"/><path fill="#24dce2" d="M5 6h9v1H5z"/><path fill="#0b2444" d="M4 14h12v2H4z"/><rect x="6" y="9" width="2" height="2" fill="#246b9b"/>
+    </g>
+    <g id="terrain-top">
+      <path fill="#102b4d" d="M0 0h16v16H0z"/><path fill="#17466f" d="M0 4h16v12H0z"/><path fill="#16c6d1" d="M0 3h16v2H0z"/><path fill="#24dce2" d="M2 6h5v1H2zM11 6h3v1h-3z"/><path fill="#0b2444" d="M0 14h16v2H0z"/><rect x="8" y="9" width="2" height="2" fill="#246b9b"/>
+    </g>
+    <g id="terrain-top-right">
+      <path fill="#102b4d" d="M0 0h12v4h4v12H0z"/><path fill="#17466f" d="M0 4h12v12H0z"/><path fill="#16c6d1" d="M0 3h12v2H0zM12 5h2v11h-2z"/><path fill="#24dce2" d="M2 6h8v1H2z"/><path fill="#0b2444" d="M0 14h12v2H0z"/><rect x="8" y="9" width="2" height="2" fill="#246b9b"/>
+    </g>
+    <g id="terrain-left">
+      <path fill="#102b4d" d="M0 0h16v16H0z"/><path fill="#17466f" d="M4 0h12v16H4z"/><path fill="#16c6d1" d="M2 0h2v16H2z"/><path fill="#24dce2" d="M5 3h1v5H5z"/><path fill="#0b2444" d="M4 14h12v2H4z"/><rect x="9" y="9" width="2" height="2" fill="#246b9b"/>
+    </g>
+    <g id="terrain-fill">
+      <rect width="16" height="16" fill="#102b4d"/><rect x="1" y="1" width="14" height="14" fill="#17466f"/><path fill="#246b9b" d="M2 2h12v1H2zM2 3h1v2H2z"/><path fill="#13385d" d="M2 7h12v1H2zM7 3h1v4H7z"/><rect x="4" y="4" width="2" height="2" fill="#16c6d1"/><rect x="10" y="10" width="3" height="2" fill="#102b4d"/><rect x="11" y="10" width="1" height="1" fill="#246b9b"/><path fill="#0b2444" d="M1 14h14v1H1z"/>
+    </g>
+    <g id="terrain-fill-b">
+      <rect width="16" height="16" fill="#102b4d"/><rect x="1" y="1" width="14" height="14" fill="#17466f"/><path fill="#246b9b" d="M2 2h12v1H2z"/><path fill="#13385d" d="M3 4h10v1H3zM5 5h1v2H5zM2 10h12v1H2z"/><rect x="10" y="5" width="2" height="2" fill="#168db5"/><rect x="4" y="12" width="2" height="1" fill="#16c6d1"/><path fill="#0b2444" d="M1 14h14v1H1z"/>
+    </g>
+    <g id="terrain-right">
+      <path fill="#102b4d" d="M0 0h16v16H0z"/><path fill="#17466f" d="M0 0h12v16H0z"/><path fill="#16c6d1" d="M12 0h2v16h-2z"/><path fill="#24dce2" d="M10 3h1v5h-1z"/><path fill="#0b2444" d="M0 14h12v2H0z"/><rect x="5" y="9" width="2" height="2" fill="#246b9b"/>
+    </g>
+    <g id="terrain-bottom-left">
+      <path fill="#102b4d" d="M0 0h16v12h-4v4H0z"/><path fill="#17466f" d="M4 0h12v12H4z"/><path fill="#16c6d1" d="M2 0h2v12H2zM4 12h12v2H4z"/><path fill="#0b2444" d="M4 14h12v2H4z"/><rect x="7" y="5" width="2" height="2" fill="#246b9b"/>
+    </g>
+    <g id="terrain-bottom">
+      <rect width="16" height="16" fill="#102b4d"/><rect width="16" height="12" fill="#17466f"/><path fill="#16c6d1" d="M0 11h16v2H0z"/><path fill="#0b2444" d="M0 13h16v3H0z"/><path fill="#246b9b" d="M2 3h4v1H2zM10 7h4v1h-4z"/>
+    </g>
+    <g id="terrain-bottom-right">
+      <path fill="#102b4d" d="M0 0h16v16H4v-4H0z"/><path fill="#17466f" d="M0 0h12v12H0z"/><path fill="#16c6d1" d="M12 0h2v12h-2zM0 12h12v2H0z"/><path fill="#0b2444" d="M0 14h12v2H0z"/><rect x="7" y="5" width="2" height="2" fill="#246b9b"/>
+    </g>
+    <g id="platform-left"><path fill="#0b2444" d="M0 3h16v13H0z"/><path fill="#16c6d1" d="M0 2h16v3H0z"/><path fill="#24dce2" d="M2 0h11v2H2z"/><path fill="#17466f" d="M3 6h11v2H3z"/><rect x="5" y="10" width="2" height="2" fill="#246b9b"/></g>
+    <g id="platform-mid"><path fill="#0b2444" d="M0 3h16v13H0z"/><path fill="#16c6d1" d="M0 2h16v3H0z"/><path fill="#24dce2" d="M2 0h12v2H2z"/><path fill="#17466f" d="M2 6h12v2H2z"/><rect x="7" y="10" width="2" height="2" fill="#246b9b"/></g>
+    <g id="platform-right"><path fill="#0b2444" d="M0 3h16v13H0z"/><path fill="#16c6d1" d="M0 2h16v3H0z"/><path fill="#24dce2" d="M3 0h11v2H3z"/><path fill="#17466f" d="M2 6h11v2H2z"/><rect x="9" y="10" width="2" height="2" fill="#246b9b"/></g>
+    <g id="grate"><rect width="16" height="16" fill="#102b4d"/><rect x="1" y="2" width="14" height="12" fill="#17466f"/><path fill="#0b2444" d="M3 3h2v10H3zM7 3h2v10H7zM11 3h2v10h-2z"/><path fill="#16c6d1" d="M2 2h12v1H2zM2 13h12v1H2z"/></g>
+    <g id="panel-a"><rect width="16" height="16" fill="#102b4d"/><rect x="1" y="1" width="14" height="14" fill="#17466f"/><rect x="3" y="3" width="10" height="7" fill="#0b2444"/><rect x="4" y="4" width="8" height="1" fill="#168db5"/><rect x="4" y="6" width="3" height="2" fill="#16c6d1"/><rect x="8" y="6" width="3" height="1" fill="#246b9b"/><rect x="3" y="12" width="10" height="1" fill="#16c6d1"/><rect x="2" y="2" width="1" height="1" fill="#ffad42"/><rect x="13" y="2" width="1" height="1" fill="#ffad42"/></g>
+    <g id="panel-b"><rect width="16" height="16" fill="#102b4d"/><rect x="1" y="1" width="14" height="14" fill="#13385d"/><path fill="#246b9b" d="M2 3h12v1H2zM2 11h12v1H2z"/><rect x="3" y="5" width="2" height="4" fill="#168db5"/><rect x="7" y="5" width="2" height="4" fill="#16c6d1"/><rect x="11" y="5" width="2" height="4" fill="#168db5"/><rect x="2" y="2" width="1" height="1" fill="#ffad42"/><rect x="13" y="13" width="1" height="1" fill="#ffad42"/></g>
+    <g id="vent"><rect width="16" height="16" fill="#102b4d"/><rect x="2" y="2" width="12" height="12" fill="#0b2444"/><path fill="#246b9b" d="M3 4h10v1H3zM3 7h10v1H3zM3 10h10v1H3zM3 13h10v1H3z"/><path fill="#16c6d1" d="M4 5h8v1H4zM4 8h8v1H4zM4 11h8v1H4z"/></g>
+    <g id="pipe"><rect width="16" height="16" fill="#102b4d"/><path fill="#168db5" d="M5 0h6v16H5z"/><path fill="#16c6d1" d="M4 2h8v3H4zM4 11h8v3H4z"/><path fill="#0b2444" d="M7 0h2v16H7z"/><rect x="3" y="3" width="1" height="1" fill="#ffad42"/><rect x="12" y="12" width="1" height="1" fill="#ffad42"/></g>
+    <g id="ladder"><rect width="16" height="16" fill="#102b4d"/><path fill="#16c6d1" d="M3 0h2v16H3zM11 0h2v16h-2z"/><path fill="#168db5" d="M5 3h6v2H5zM5 8h6v2H5zM5 13h6v2H5z"/><path fill="#24dce2" d="M5 3h6v1H5zM5 8h6v1H5zM5 13h6v1H5z"/></g>
+    <g id="spikes"><rect width="16" height="16" fill="#102b4d"/><path fill="#ffad42" d="M0 15V9l3-5 3 5 2-7 3 7 3-5 2 5v6z"/><path fill="#ffdb75" d="M3 7l1 2H2zM8 5l1 4H7zM13 7l1 2h-2z"/><path fill="#0b2444" d="M0 14h16v2H0z"/></g>
+    <g id="hazard"><rect width="16" height="16" fill="#102b4d"/><rect x="1" y="2" width="14" height="12" fill="#0b2444"/><path fill="#ffad42" d="M2 3h4v2H2zM8 3h4v2H8zM4 7h4v2H4zM10 7h4v2h-4zM2 11h4v2H2zM8 11h4v2H8z"/><rect x="6" y="6" width="4" height="1" fill="#ffdb75"/></g>
+    <g id="lamp-cyan"><rect width="16" height="16" fill="#102b4d"/><rect x="2" y="4" width="12" height="8" fill="#0b2444"/><rect x="4" y="6" width="8" height="4" fill="#16c6d1"/><rect x="5" y="7" width="6" height="2" fill="#b4fbef"/><rect x="1" y="6" width="1" height="4" fill="#246b9b"/><rect x="14" y="6" width="1" height="4" fill="#246b9b"/></g>
+    <g id="lamp-amber"><rect width="16" height="16" fill="#102b4d"/><rect x="2" y="4" width="12" height="8" fill="#0b2444"/><rect x="4" y="6" width="8" height="4" fill="#d87532"/><rect x="5" y="7" width="6" height="2" fill="#ffdb75"/><rect x="1" y="6" width="1" height="4" fill="#246b9b"/><rect x="14" y="6" width="1" height="4" fill="#246b9b"/></g>
+    <g id="crate"><rect width="16" height="16" fill="#102b4d"/><rect x="2" y="2" width="12" height="12" fill="#17466f"/><path fill="#168db5" d="M3 3h10v1H3zM3 12h10v1H3zM3 4h2v8H3zM11 4h2v8h-2z"/><path fill="#16c6d1" d="M5 5h6v1H5zM5 10h6v1H5zM7 6h2v4H7z"/><rect x="7" y="7" width="2" height="2" fill="#ffad42"/></g>
+    <g id="console"><rect width="16" height="16" fill="#102b4d"/><rect x="2" y="2" width="12" height="12" fill="#0b2444"/><rect x="4" y="4" width="8" height="5" fill="#168db5"/><rect x="5" y="5" width="6" height="3" fill="#16c6d1"/><path fill="#ffad42" d="M4 11h2v2H4zM8 11h2v2H8zM12 11h1v2h-1z"/></g>
+    <g id="checkpoint"><rect width="16" height="16" fill="#102b4d"/><rect x="2" y="13" width="12" height="2" fill="#0b2444"/><rect x="7" y="2" width="2" height="11" fill="#168db5"/><path fill="#16c6d1" d="M9 2h5l-2 3 2 3H9z"/><rect x="10" y="3" width="3" height="1" fill="#b4fbef"/><rect x="3" y="11" width="2" height="2" fill="#ffad42"/></g>
+    <g id="door"><rect width="16" height="16" fill="#102b4d"/><rect x="2" y="1" width="12" height="15" fill="#0b2444"/><rect x="4" y="3" width="8" height="13" fill="#17466f"/><path fill="#16c6d1" d="M4 3h8v2H4zM3 5h1v10H3zM12 5h1v10h-1z"/><rect x="10" y="9" width="1" height="2" fill="#ffad42"/><rect x="6" y="6" width="4" height="2" fill="#246b9b"/></g>
+    <g id="window"><rect width="16" height="16" fill="#102b4d"/><rect x="1" y="2" width="14" height="12" fill="#0b2444"/><rect x="3" y="4" width="10" height="8" fill="#168db5"/><path fill="#16c6d1" d="M4 5h8v6H4z"/><path fill="#b4fbef" d="M5 5h2v1H5zM8 7h3v1H8z"/><path fill="#246b9b" d="M7 4h2v8H7zM3 8h10v1H3z"/></g>
+    <g id="floor-light"><rect width="16" height="16" fill="#102b4d"/><rect y="9" width="16" height="7" fill="#0b2444"/><path fill="#16c6d1" d="M1 8h14v2H1z"/><path fill="#b4fbef" d="M3 7h3v1H3zM10 7h3v1h-3z"/><path fill="#168db5" d="M2 12h3v2H2zM11 12h3v2h-3z"/></g>
+    <g id="background"><rect width="16" height="16" fill="#0b2444"/><path fill="#102b4d" d="M1 1h14v14H1z"/><path fill="#13385d" d="M2 2h12v1H2zM2 8h12v1H2zM2 14h12v1H2z"/><rect x="4" y="4" width="2" height="2" fill="#168db5"/><rect x="10" y="10" width="2" height="2" fill="#16c6d1"/></g>
+    <g id="background-b"><rect width="16" height="16" fill="#0b2444"/><rect x="2" y="2" width="12" height="12" fill="#102b4d"/><path fill="#17466f" d="M3 3h10v1H3zM3 12h10v1H3z"/><rect x="4" y="6" width="1" height="3" fill="#168db5"/><rect x="7" y="5" width="2" height="5" fill="#13385d"/><rect x="11" y="6" width="1" height="3" fill="#16c6d1"/></g>
+    <g id="stripe"><rect width="16" height="16" fill="#102b4d"/><path fill="#ffad42" d="M0 10h16v4H0z"/><path fill="#0b2444" d="M1 10h3l-2 4H0zM8 10h3l-2 4H6zM15 10h1v2l-1 2h-2z"/><path fill="#16c6d1" d="M0 8h16v2H0z"/></g>
+  </defs>
+  <!-- Row 1: exterior top corners and repeatable ground top -->
+  <use href="#terrain-top-left" x="0" y="0"/><use href="#terrain-top" x="16" y="0"/><use href="#terrain-top" x="32" y="0"/><use href="#terrain-top-right" x="48" y="0"/>
+  <use href="#platform-left" x="64" y="0"/><use href="#platform-mid" x="80" y="0"/><use href="#platform-mid" x="96" y="0"/><use href="#platform-right" x="112" y="0"/>
+  <!-- Row 2: side walls, terrain fills, underside and utility details -->
+  <use href="#terrain-left" x="0" y="16"/><use href="#terrain-fill" x="16" y="16"/><use href="#terrain-fill-b" x="32" y="16"/><use href="#terrain-right" x="48" y="16"/>
+  <use href="#grate" x="64" y="16"/><use href="#terrain-fill" x="80" y="16"/><use href="#terrain-fill-b" x="96" y="16"/><use href="#stripe" x="112" y="16"/>
+  <!-- Row 3: bottom edges and structural panels -->
+  <use href="#terrain-bottom-left" x="0" y="32"/><use href="#terrain-bottom" x="16" y="32"/><use href="#terrain-bottom" x="32" y="32"/><use href="#terrain-bottom-right" x="48" y="32"/>
+  <use href="#panel-a" x="64" y="32"/><use href="#panel-b" x="80" y="32"/><use href="#vent" x="96" y="32"/><use href="#pipe" x="112" y="32"/>
+  <!-- Row 4: traversal, hazards, and bright fixtures -->
+  <use href="#ladder" x="0" y="48"/><use href="#ladder" x="16" y="48"/><use href="#ladder" x="32" y="48"/><use href="#spikes" x="48" y="48"/>
+  <use href="#hazard" x="64" y="48"/><use href="#lamp-cyan" x="80" y="48"/><use href="#lamp-amber" x="96" y="48"/><use href="#floor-light" x="112" y="48"/>
+  <!-- Row 5: gameplay props -->
+  <use href="#crate" x="0" y="64"/><use href="#crate" x="16" y="64"/><use href="#console" x="32" y="64"/><use href="#checkpoint" x="48" y="64"/>
+  <use href="#door" x="64" y="64"/><use href="#door" x="80" y="64"/><use href="#window" x="96" y="64"/><use href="#floor-light" x="112" y="64"/>
+  <!-- Row 6: background wall tiles and alternate surface variations -->
+  <use href="#background" x="0" y="80"/><use href="#background-b" x="16" y="80"/><use href="#panel-a" x="32" y="80"/><use href="#panel-b" x="48" y="80"/>
+  <use href="#terrain-top" x="64" y="80"/><use href="#terrain-fill-b" x="80" y="80"/><use href="#grate" x="96" y="80"/><use href="#pipe" x="112" y="80"/>
+  <!-- Row 7: decorative repeats -->
+  <use href="#background-b" x="0" y="96"/><use href="#background" x="16" y="96"/><use href="#vent" x="32" y="96"/><use href="#stripe" x="48" y="96"/>
+  <use href="#lamp-cyan" x="64" y="96"/><use href="#lamp-amber" x="80" y="96"/><use href="#window" x="96" y="96"/><use href="#checkpoint" x="112" y="96"/>
+  <!-- Row 8: isolated platforms and accent tiles -->
+  <use href="#platform-left" x="0" y="112"/><use href="#platform-mid" x="16" y="112"/><use href="#platform-mid" x="32" y="112"/><use href="#platform-right" x="48" y="112"/>
+  <use href="#terrain-fill" x="64" y="112"/><use href="#terrain-fill-b" x="80" y="112"/><use href="#spikes" x="96" y="112"/><use href="#door" x="112" y="112"/>
+</svg>
