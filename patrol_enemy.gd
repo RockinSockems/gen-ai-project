@@ -5,6 +5,8 @@ extends CharacterBody2D
 var direction: int = 1
 var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 const JUMP_VELOCITY = -400.0
+var is_dead = false
+@export var enemy_HP: int = 1
 
 @onready var floor_checker: RayCast2D = $FloorChecker
 #@onready var sprite: Sprite2D = $AnimatedSprite2D
@@ -18,6 +20,7 @@ func _physics_process(delta: float) -> void:
 	# Turn around if the raycast stops hitting the floor or if we hit a wall
 	if is_on_floor() and (not floor_checker.is_colliding() or is_on_wall()):
 		flip()
+		$Timer.start()
 
 	# Move the enemy
 	velocity.x = direction * speed
@@ -32,3 +35,14 @@ func flip() -> void:
 	
 	# Move the raycast to the other side of the enemy
 	floor_checker.position.x = abs(floor_checker.position.x) * direction
+
+
+func _on_timer_timeout() -> void:
+	flip()
+
+func _process(delta):
+	#if Global.game_win == true:
+		#die()
+	pass
+
+#4:08:16

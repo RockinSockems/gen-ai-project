@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dxoj0i3ace3he"]
+
+[ext_resource type="Texture2D" uid="uid://0pnlx0j3ipwh" path="res://Art/player_bullet.png" id="1_mbmgk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dldsr"]
+radius = 12.0
+
+[node name="PlayerBullet" type="CharacterBody2D" unique_id=526019222]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=488445228]
+texture = ExtResource("1_mbmgk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=936328697]
+shape = SubResource("CircleShape2D_dldsr")

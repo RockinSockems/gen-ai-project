@@ -42,19 +42,42 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e1ywl"]
+size = Vector2(33, 54)
+
 [node name="patrolEnemy" type="CharacterBody2D" unique_id=204770301]
 script = ExtResource("1_e1ywl")
 speed = 200.0
-metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1870792397]
 position = Vector2(0.5, -5.5)
 shape = SubResource("RectangleShape2D_wvgxr")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=557067824]
+clip_children = 2
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_dldsr")
 autoplay = "default"
 
+[node name="ColorRect" type="ColorRect" parent="AnimatedSprite2D" unique_id=837817294]
+offset_left = -18.0
+offset_top = -37.0
+offset_right = 21.0
+offset_bottom = 27.0
+color = Color(1, 1, 1, 0)
+
 [node name="FloorChecker" type="RayCast2D" parent="." unique_id=2091081874]
 position = Vector2(20.8, 0)
+
+[node name="Timer" type="Timer" parent="." unique_id=514976745]
+wait_time = 2.5
+autostart = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1199779307]
+
+[node name="Hitbox" type="CollisionShape2D" parent="Area2D" unique_id=2117570258]
+position = Vector2(0.5, -2)
+shape = SubResource("RectangleShape2D_e1ywl")
+debug_color = Color(0.95353204, 0.18371597, 0.30403778, 0.41960785)
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
