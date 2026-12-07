@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://dnqbp0gi63a25"]
+
+[ext_resource type="Texture2D" uid="uid://doneagbifhcaw" path="res://Art/enemy_patrol_walk.svg" id="1_b4kdf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e1ywl"]
+atlas = ExtResource("1_b4kdf")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7i1na"]
+atlas = ExtResource("1_b4kdf")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6vpow"]
+atlas = ExtResource("1_b4kdf")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x8xim"]
+atlas = ExtResource("1_b4kdf")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dldsr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e1ywl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7i1na")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6vpow")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x8xim")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wvgxr"]
+size = Vector2(39, 57)
+
+[node name="PatrolEnemy" type="Area2D" unique_id=670223997]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1021787338]
+sprite_frames = SubResource("SpriteFrames_dldsr")
+frame = 2
+frame_progress = 0.086616196
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1062705230]
+position = Vector2(1.5, -2.5)
+shape = SubResource("RectangleShape2D_wvgxr")

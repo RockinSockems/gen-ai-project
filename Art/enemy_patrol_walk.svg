@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="128" viewBox="0 0 512 128" shape-rendering="crispEdges">
+  <title>Patrol enemy four-frame walking sprite sheet</title>
+  <desc>Four transparent 128 by 128 pixel-art frames of a small armored sentinel bot facing right.</desc>
+  <defs>
+    <g id="body">
+      <!-- antenna -->
+      <rect x="-2" y="-36" width="4" height="8" fill="#168db5"/>
+      <rect x="-4" y="-39" width="8" height="4" fill="#16c6d1"/>
+      <rect x="-2" y="-38" width="4" height="2" fill="#ffad42"/>
+      <!-- armored head -->
+      <rect x="-17" y="-29" width="34" height="22" fill="#0b2444"/>
+      <rect x="-14" y="-32" width="27" height="5" fill="#102b4d"/>
+      <rect x="-14" y="-27" width="28" height="15" fill="#168db5"/>
+      <rect x="-11" y="-30" width="20" height="3" fill="#16c6d1"/>
+      <rect x="-10" y="-25" width="17" height="2" fill="#24dce2"/>
+      <rect x="13" y="-24" width="6" height="10" fill="#102b4d"/>
+      <rect x="1" y="-23" width="10" height="7" fill="#0b2444"/>
+      <rect x="3" y="-22" width="6" height="5" fill="#e85b45"/>
+      <rect x="4" y="-21" width="3" height="2" fill="#ffad42"/>
+      <rect x="-15" y="-14" width="30" height="4" fill="#0b2444"/>
+      <rect x="-18" y="-23" width="3" height="9" fill="#16c6d1"/>
+      <!-- compact torso -->
+      <rect x="-14" y="-10" width="28" height="20" fill="#0b2444"/>
+      <rect x="-11" y="-8" width="22" height="15" fill="#17466f"/>
+      <rect x="-7" y="-6" width="14" height="8" fill="#246b9b"/>
+      <rect x="-5" y="-4" width="10" height="4" fill="#16c6d1"/>
+      <rect x="-3" y="-3" width="4" height="2" fill="#b4fbef"/>
+      <rect x="-12" y="5" width="24" height="4" fill="#102b4d"/>
+      <rect x="-17" y="-7" width="4" height="11" fill="#168db5"/>
+      <rect x="13" y="-7" width="5" height="12" fill="#16c6d1"/>
+      <rect x="16" y="-5" width="5" height="7" fill="#102b4d"/>
+      <rect x="-19" y="2" width="6" height="4" fill="#ffad42"/>
+    </g>
+    <g id="legs-a">
+      <rect x="-10" y="8" width="8" height="13" fill="#168db5"/>
+      <rect x="-13" y="19" width="11" height="6" fill="#0b2444"/>
+      <rect x="3" y="8" width="8" height="10" fill="#17466f"/>
+      <rect x="7" y="16" width="11" height="6" fill="#0b2444"/>
+      <rect x="-12" y="19" width="6" height="2" fill="#16c6d1"/>
+      <rect x="9" y="16" width="6" height="2" fill="#16c6d1"/>
+    </g>
+    <g id="legs-b">
+      <rect x="-10" y="8" width="8" height="10" fill="#168db5"/>
+      <rect x="-18" y="16" width="11" height="6" fill="#0b2444"/>
+      <rect x="3" y="8" width="8" height="13" fill="#17466f"/>
+      <rect x="2" y="19" width="11" height="6" fill="#0b2444"/>
+      <rect x="-16" y="16" width="6" height="2" fill="#16c6d1"/>
+      <rect x="4" y="19" width="6" height="2" fill="#16c6d1"/>
+    </g>
+    <g id="legs-c">
+      <rect x="-10" y="8" width="8" height="12" fill="#168db5"/>
+      <rect x="-17" y="18" width="11" height="6" fill="#0b2444"/>
+      <rect x="3" y="8" width="8" height="9" fill="#17466f"/>
+      <rect x="6" y="15" width="11" height="6" fill="#0b2444"/>
+      <rect x="-15" y="18" width="6" height="2" fill="#16c6d1"/>
+      <rect x="8" y="15" width="6" height="2" fill="#16c6d1"/>
+    </g>
+    <g id="legs-d">
+      <rect x="-10" y="8" width="8" height="9" fill="#168db5"/>
+      <rect x="-16" y="15" width="11" height="6" fill="#0b2444"/>
+      <rect x="3" y="8" width="8" height="12" fill="#17466f"/>
+      <rect x="1" y="18" width="11" height="6" fill="#0b2444"/>
+      <rect x="-14" y="15" width="6" height="2" fill="#16c6d1"/>
+      <rect x="3" y="18" width="6" height="2" fill="#16c6d1"/>
+    </g>
+    <g id="step-a"><use href="#body"/><use href="#legs-a"/></g>
+    <g id="step-b"><use href="#body" transform="translate(0 -1)"/><use href="#legs-b"/></g>
+    <g id="step-c"><use href="#body"/><use href="#legs-c"/></g>
+    <g id="step-d"><use href="#body" transform="translate(0 -1)"/><use href="#legs-d"/></g>
+  </defs>
+  <g transform="translate(64 66)"><use href="#step-a"/></g>
+  <g transform="translate(192 66)"><use href="#step-b"/></g>
+  <g transform="translate(320 66)"><use href="#step-c"/></g>
+  <g transform="translate(448 66)"><use href="#step-d"/></g>
+</svg>
