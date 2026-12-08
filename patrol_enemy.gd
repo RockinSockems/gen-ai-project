@@ -69,7 +69,7 @@ func _disabled_collisions():
 			child.disabled = true
 
 #TODO: Fix the bullet not properly colliding with the enemy when its turned around.
-
+#TODO: Fix the score getting added when the enemies get cleared/deleted when the goal is touched
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	if area.is_in_group("PBullets"):

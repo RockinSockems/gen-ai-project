@@ -18,7 +18,9 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float):
-	#update_current_hearts()
+	#if Global.game_win == true:
+		#for i in range(hearts.size()):
+			#hearts[i].visible = false
 	pass
 
 func update_current_hearts():

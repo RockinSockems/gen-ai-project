@@ -49,6 +49,11 @@ func _physics_process(delta: float) -> void:
 		
 		if Input.is_action_just_pressed("shoot"):
 			shoot()
+			
+		if Global.game_win == true:
+			#endGame = true
+			game_end()
+			return
 	
 
 func _process(delta: float) -> void:
@@ -95,7 +100,9 @@ func game_end():
 	hurt_anim.play("idle")
 	if endGame == false:
 		call_deferred("_disabled_collisions")
-		$AnimatedSprite2D.play("dead")
+		if Global.game_win != true:
+			$AnimatedSprite2D.play("dead")
+		
 		$GameEndEffect/AnimationPlayer.play("end")
 		endGame = true
 	return
@@ -117,6 +124,9 @@ func _on_hitbox_area_entered(area: Area2D):
 		area.queue_free()
 	if area.is_in_group("LeaveFight"):
 		area.queue_free()
+	if area.is_in_group("win"):
+		Global.add_score($"../Goal".score_value)
+		Global.game_win = true
 
 func _on_hurt_timer_timeout():
 	hurting = false
@@ -126,4 +136,3 @@ func _on_hurt_timer_timeout():
 func _on_hitbox_body_exited(body: Node2D):
 	if body.is_in_group("Enemies"):
 		in_enemy = false
-	
