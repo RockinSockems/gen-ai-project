@@ -86,6 +86,7 @@ func player_hit():
 	hurt_anim.play("hurting")
 	$HurtTimer.start()
 	Global.health -= 1
+	Global.health_changed.emit()
 
 func game_end():
 	Global.game_over = true

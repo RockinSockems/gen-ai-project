@@ -1,5 +1,7 @@
 extends Node
 
+signal health_changed
+
 var game_over = false
 var game_win = false
 var health = 3

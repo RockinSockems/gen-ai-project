@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://5uc30ulmlauy"]
+
+[ext_resource type="Texture2D" uid="uid://dwmiy0tveampd" path="res://Art/health_heart_full.png" id="1_8sq4i"]
+[ext_resource type="Script" uid="uid://dgdw7xviwrkrp" path="res://hud.gd" id="1_640wx"]
+[ext_resource type="Texture2D" uid="uid://clbhicbeekk8d" path="res://Art/health_heart_lost.png" id="2_640wx"]
+[ext_resource type="FontFile" uid="uid://dn362s32lf6cw" path="res://Fonts/Audiowide-Regular.ttf" id="3_a2258"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dldsr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_8sq4i")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_640wx")
+}],
+"loop": 1,
+"name": &"lost",
+"speed": 5.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_y8m5r"]
+font_size = 50
+outline_size = 30
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 36
+shadow_color = Color(0.91228896, 0.9122889, 0.91228884, 0.972549)
+shadow_offset = Vector2(-1, 1)
+
+[node name="HUD" type="CanvasLayer" unique_id=1283679476]
+script = ExtResource("1_640wx")
+
+[node name="Hearts" type="Node2D" parent="." unique_id=1176539013]
+
+[node name="Heart" type="AnimatedSprite2D" parent="Hearts" unique_id=538224600]
+texture_filter = 1
+position = Vector2(31, 33)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_dldsr")
+autoplay = "default"
+frame_progress = 0.58333313
+
+[node name="Heart2" type="AnimatedSprite2D" parent="Hearts" unique_id=1699940748]
+texture_filter = 1
+position = Vector2(93, 33)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_dldsr")
+autoplay = "default"
+frame_progress = 0.58333313
+
+[node name="Heart3" type="AnimatedSprite2D" parent="Hearts" unique_id=1764054996]
+texture_filter = 1
+position = Vector2(155, 33)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_dldsr")
+autoplay = "default"
+
+[node name="Score" type="Node2D" parent="." unique_id=574555092]
+
+[node name="ScoreNumber" type="Label" parent="Score" unique_id=1354266079]
+offset_left = 597.0
+offset_right = 1272.4348
+offset_bottom = 127.0
+theme_override_fonts/font = ExtResource("3_a2258")
+theme_override_font_sizes/font_size = 48
+text = "Score: 0"
+label_settings = SubResource("LabelSettings_y8m5r")
+horizontal_alignment = 2

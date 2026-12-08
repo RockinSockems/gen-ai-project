@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="32" viewBox="0 0 64 32" shape-rendering="crispEdges">
+  <title>Two-state pixel-art health heart</title>
+  <desc>Two transparent 32 by 32 frames: red for available health and black for lost health.</desc>
+  <defs>
+    <g id="heart-shape">
+      <path d="M15 28h-3v-2H9v-3H6v-4H4v-7h2V9h3V6h5v2h2v2h2V8h2V6h5v3h3v3h2v7h-2v4h-3v3h-3v2h-3v-2h-2v-2h-2v2h-2z"/>
+    </g>
+    <g id="heart-full">
+      <use href="#heart-shape" fill="#741e37"/>
+      <path fill="#ed405b" d="M15 25h-3v-2H9v-3H7v-7h2V9h5v2h2v2h2v-2h2V9h5v4h2v7h-2v3h-3v2h-3v-2h-2v-2h-2v2h-2z"/>
+      <path fill="#ff7080" d="M9 12h2v-2h4v2h2v4h-2v-2h-2v-1h-4z"/>
+      <path fill="#c72c4b" d="M20 22h3v-2h2v-3h2v3h-2v4h-3v2h-3v-2h-2v-2h3z"/>
+      <rect x="7" y="14" width="2" height="4" fill="#ff9ba4"/>
+    </g>
+    <g id="heart-lost">
+      <use href="#heart-shape" fill="#26313d"/>
+      <path fill="#05070b" d="M15 25h-3v-2H9v-3H7v-7h2V9h5v2h2v2h2v-2h2V9h5v4h2v7h-2v3h-3v2h-3v-2h-2v-2h-2v2h-2z"/>
+      <path fill="#151b22" d="M9 12h2v-2h4v2h2v4h-2v-2h-2v-1h-4z"/>
+      <path fill="#000000" d="M20 22h3v-2h2v-3h2v3h-2v4h-3v2h-3v-2h-2v-2h3z"/>
+      <rect x="7" y="14" width="2" height="4" fill="#333d49"/>
+    </g>
+  </defs>
+  <g transform="translate(0 0)"><use href="#heart-full"/></g>
+  <g transform="translate(32 0)"><use href="#heart-lost"/></g>
+</svg>
