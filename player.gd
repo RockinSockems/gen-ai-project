@@ -6,6 +6,7 @@ extends CharacterBody2D
 @export var fire_rate: float = 0.3
 
 @onready var hurt_anim: AnimationPlayer = $AnimationPlayerHurt
+@onready var camera: Camera2D = $Camera2D
 
 var hurting = false
 var in_enemy = false
@@ -84,6 +85,7 @@ func shoot():
 func player_hit():
 	hurting = true
 	hurt_anim.play("hurting")
+	#$Camera2D.shake()
 	$HurtTimer.start()
 	Global.health -= 1
 	Global.health_changed.emit()
@@ -102,7 +104,6 @@ func _disabled_collisions():
 	$CollisionShape2D.disabled = true
 	$Hitbox/CollisionShape2D.disabled = true
 
-#TODO: Make a gameover fade animation?
 
 func _on_hitbox_body_entered(body: Node2D):
 	if body.is_in_group("Enemies"):
