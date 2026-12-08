@@ -7,6 +7,7 @@ var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 const JUMP_VELOCITY = -400.0
 var is_dead = false
 @export var enemy_HP: int = 1
+@export var score_value: int = 100
 
 @onready var floor_checker: RayCast2D = $FloorChecker
 #@onready var sprite: Sprite2D = $AnimatedSprite2D
@@ -54,6 +55,7 @@ func die():
 	velocity = Vector2.ZERO
 	set_physics_process(false)
 	set_process(false)
+	Global.add_score(score_value)
 	$AnimatedSprite2D.play("dead")
 	$Timer.stop()
 	#wait for animation to finish

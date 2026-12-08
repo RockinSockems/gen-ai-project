@@ -10,6 +10,9 @@ extends CanvasLayer
 func _ready() -> void:
 	Global.health_changed.connect(update_current_hearts)
 	update_current_hearts.call_deferred()
+	
+	Global.score_changed.connect(_on_score_changed)
+	_on_score_changed(Global.score)
 	#pass
 
 
@@ -40,3 +43,7 @@ func update_current_hearts():
 	for i in range(hearts.size()):
 		var animation_name := "default" if i < current_health else "lost"
 		hearts[i].play(animation_name)
+
+func _on_score_changed(new_score: int) -> void:
+	#$Score/ScoreNumber.text = str(new_score)
+	$Score/ScoreNumber.text = "Score: %s" % new_score
