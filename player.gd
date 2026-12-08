@@ -92,6 +92,7 @@ func game_end():
 	hurt_anim.play("idle")
 	if endGame == false:
 		call_deferred("_disabled_collisions")
+		$AnimatedSprite2D.play("dead")
 		endGame = true
 	return
 

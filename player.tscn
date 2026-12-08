@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c3ae2x5mwevpo"]
 
 [ext_resource type="Script" uid="uid://brchwtmb238vf" path="res://player.gd" id="1_1jxqw"]
+[ext_resource type="Texture2D" uid="uid://bnmnoqhp23wl7" path="res://Art/enemy_explosion.svg" id="2_b26j0"]
 [ext_resource type="Texture2D" uid="uid://c1mjtkmkh5m31" path="res://Art/player_idle.png" id="2_dw050"]
 [ext_resource type="Texture2D" uid="uid://bf0g2htfkmhec" path="res://Art/player_jump.png" id="3_b26j0"]
 [ext_resource type="Texture2D" uid="uid://c4cjpxxst5hlg" path="res://Art/player_walk_1.png" id="4_n7ghd"]
@@ -11,8 +12,55 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wvgxr"]
 size = Vector2(38, 66)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_n7ghd"]
+atlas = ExtResource("2_b26j0")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nvl01"]
+atlas = ExtResource("2_b26j0")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ivps1"]
+atlas = ExtResource("2_b26j0")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_urp6f"]
+atlas = ExtResource("2_b26j0")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bwjto"]
+atlas = ExtResource("2_b26j0")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_606se"]
+atlas = ExtResource("2_b26j0")
+region = Rect2(240, 0, 48, 48)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_wvgxr"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n7ghd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nvl01")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ivps1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_urp6f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bwjto")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_606se")
+}],
+"loop": 1,
+"name": &"dead",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("2_dw050")
@@ -116,7 +164,7 @@ shape = SubResource("RectangleShape2D_wvgxr")
 clip_children = 2
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_wvgxr")
-animation = &"idle"
+animation = &"dead"
 autoplay = "idle"
 
 [node name="ColorRect" type="ColorRect" parent="AnimatedSprite2D" unique_id=2064036705]
@@ -135,6 +183,8 @@ wait_time = 1.5
 one_shot = true
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=363252428]
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1423043651]
 position = Vector2(0, 3)
