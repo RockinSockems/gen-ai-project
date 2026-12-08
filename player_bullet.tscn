@@ -6,7 +6,9 @@
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dldsr"]
 height = 24.001957
 
-[node name="PlayerBullet" type="Area2D" unique_id=1612345625]
+[node name="PlayerBullet" type="Area2D" unique_id=1612345625 groups=["PBullets"]]
+collision_layer = 3
+collision_mask = 3
 script = ExtResource("1_oxuh6")
 speed = 1200.0
 

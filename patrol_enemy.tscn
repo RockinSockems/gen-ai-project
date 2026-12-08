@@ -45,7 +45,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e1ywl"]
 size = Vector2(33, 54)
 
-[node name="patrolEnemy" type="CharacterBody2D" unique_id=204770301]
+[node name="patrolEnemy" type="CharacterBody2D" unique_id=204770301 groups=["Enemies"]]
 script = ExtResource("1_e1ywl")
 speed = 200.0
 
@@ -81,3 +81,4 @@ shape = SubResource("RectangleShape2D_e1ywl")
 debug_color = Color(0.95353204, 0.18371597, 0.30403778, 0.41960785)
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

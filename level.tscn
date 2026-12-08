@@ -102,12 +102,14 @@ tile_set = SubResource("TileSet_dldsr")
 [node name="Player" parent="." unique_id=1516480635 instance=ExtResource("2_vonw3")]
 position = Vector2(100, 480)
 
-[node name="patrolEnemy" parent="." unique_id=204770301 groups=["Enemies"] instance=ExtResource("3_oi3di")]
+[node name="patrolEnemy" parent="." unique_id=204770301 instance=ExtResource("3_oi3di")]
 position = Vector2(320, 594)
 collision_layer = 2
 collision_mask = 2
+enemy_HP = 5
 
-[node name="patrolEnemy2" parent="." unique_id=1084445637 groups=["Enemies"] instance=ExtResource("3_oi3di")]
+[node name="patrolEnemy2" parent="." unique_id=1084445637 instance=ExtResource("3_oi3di")]
 position = Vector2(569, 444)
 collision_layer = 2
 collision_mask = 2
+enemy_HP = 2

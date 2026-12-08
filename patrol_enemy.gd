@@ -63,3 +63,12 @@ func _disabled_collisions():
 
 
 #4:08:16
+
+
+func _on_area_2d_area_entered(area: Area2D) -> void:
+	if area.is_in_group("PBullets"):
+		if enemy_HP <= 1:
+			die()
+		else:
+			enemy_HP -= 1
+			#Make flashing animation here
