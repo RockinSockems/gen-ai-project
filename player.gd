@@ -3,12 +3,15 @@ extends CharacterBody2D
 
 @export var SPEED = 300.0
 @export var JUMP_VELOCITY = -850.0
+@export var fire_rate: float = 0.3
 
 @onready var hurt_anim: AnimationPlayer = $AnimationPlayerHurt
 
 var hurting = false
 var in_enemy = false
 var endGame = false
+var can_shoot = true
+var is_shooting = false
 
 
 func _physics_process(delta: float) -> void:
@@ -42,6 +45,9 @@ func _physics_process(delta: float) -> void:
 			$AnimatedSprite2D.flip_h = false
 		elif direction == -1.0:
 			$AnimatedSprite2D.flip_h = true
+		
+		if Input.is_action_just_pressed("shoot"):
+			shoot()
 	
 
 func _process(delta: float) -> void:
@@ -51,6 +57,29 @@ func _process(delta: float) -> void:
 	if in_enemy == true and hurting == false:
 		player_hit()
 		
+
+func shoot():
+	if can_shoot == true:
+		can_shoot = false
+		is_shooting = true
+		
+		#var projectile = preload("res://player_bullet.tscn").instantiate()
+		#projectile.position = $Marker2D.global_position
+		#projectile.direction = -1 if $AnimatedSprite2D.flip_h else 1
+		#get_parent().add_child(projectile)
+		
+		# Flip the Marker2D's X offset to match the sprite's facing direction
+		var dir = -1 if $AnimatedSprite2D.flip_h else 1
+		$Marker2D.position.x = abs($Marker2D.position.x) * dir
+		
+		var projectile = preload("res://player_bullet.tscn").instantiate()
+		projectile.direction = dir
+		get_parent().add_child(projectile)
+		projectile.global_position = $Marker2D.global_position
+		
+		await get_tree().create_timer(fire_rate).timeout
+		can_shoot = true
+		is_shooting = false
 
 func player_hit():
 	hurting = true
@@ -72,25 +101,25 @@ func _disabled_collisions():
 
 #TODO: Make a gameover fade animation?
 
-
-
-func _on_hitbox_area_entered(area: Area2D):
-	if area.is_in_group("Enemies"):
+func _on_hitbox_body_entered(body: Node2D):
+	if body.is_in_group("Enemies"):
 		in_enemy = true
 		if hurting == false and endGame == false:
 			player_hit()
+
+func _on_hitbox_area_entered(area: Area2D):
 	if area.is_in_group("Boss"):
 		Global.in_boss_fight = true
 		area.queue_free()
 	if area.is_in_group("LeaveFight"):
 		area.queue_free()
 
-
 func _on_hurt_timer_timeout():
 	hurting = false
 	hurt_anim.play("idle")
 
 
-func _on_hitbox_area_exited(area: Area2D):
-	if area.is_in_group("Enemies"):
+func _on_hitbox_body_exited(body: Node2D):
+	if body.is_in_group("Enemies"):
 		in_enemy = false
+	

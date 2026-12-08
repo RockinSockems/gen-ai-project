@@ -8,8 +8,10 @@ height = 24.001957
 
 [node name="PlayerBullet" type="Area2D" unique_id=1612345625]
 script = ExtResource("1_oxuh6")
+speed = 1200.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2093335252]
+scale = Vector2(1, 0.9375)
 texture = ExtResource("1_mbmgk")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1322483355]

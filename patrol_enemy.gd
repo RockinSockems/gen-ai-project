@@ -41,8 +41,25 @@ func _on_timer_timeout() -> void:
 	flip()
 
 func _process(delta):
-	#if Global.game_win == true:
-		#die()
-	pass
+	if Global.game_win == true:
+		die()
+
+
+
+func die():
+	if is_dead == true:
+		return
+	is_dead = true
+	call_deferred("_disabled_collisions")
+	velocity = Vector2.ZERO
+	set_physics_process(false)
+	set_process(false)
+
+func _disabled_collisions():
+	for child in get_children():
+		if child is CollisionShape2D:
+			child.disabled = true
+
+
 
 #4:08:16

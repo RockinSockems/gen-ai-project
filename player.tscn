@@ -64,7 +64,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_dw050"]
 resource_name = "hurting"
-length = 0.39999999999999997
+length = 0.4
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -106,6 +106,7 @@ size = Vector2(34, 64)
 
 [node name="Player" type="CharacterBody2D" unique_id=1516480635]
 script = ExtResource("1_1jxqw")
+fire_rate = 0.26
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=338857953]
 position = Vector2(0, 2)
@@ -140,6 +141,10 @@ position = Vector2(0, 3)
 shape = SubResource("RectangleShape2D_1jxqw")
 debug_color = Color(0.2659064, 0.61953753, 0.3829105, 0.41960785)
 
+[node name="Marker2D" type="Marker2D" parent="." unique_id=2027702081]
+position = Vector2(25, 5)
+
 [connection signal="timeout" from="HurtTimer" to="." method="_on_hurt_timer_timeout"]
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
-[connection signal="area_exited" from="Hitbox" to="." method="_on_hitbox_area_exited"]
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
+[connection signal="body_exited" from="Hitbox" to="." method="_on_hitbox_body_exited"]
