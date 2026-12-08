@@ -94,6 +94,7 @@ func game_end():
 	if endGame == false:
 		call_deferred("_disabled_collisions")
 		$AnimatedSprite2D.play("dead")
+		$GameEndEffect/AnimationPlayer.play("end")
 		endGame = true
 	return
 

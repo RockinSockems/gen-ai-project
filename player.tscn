@@ -152,6 +152,42 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1jxqw"]
 size = Vector2(34, 64)
 
+[sub_resource type="Animation" id="Animation_n7ghd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_nvl01"]
+resource_name = "end"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ivps1"]
+_data = {
+&"RESET": SubResource("Animation_n7ghd"),
+&"end": SubResource("Animation_nvl01")
+}
+
 [node name="Player" type="CharacterBody2D" unique_id=1516480635]
 script = ExtResource("1_1jxqw")
 fire_rate = 0.26
@@ -164,7 +200,7 @@ shape = SubResource("RectangleShape2D_wvgxr")
 clip_children = 2
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_wvgxr")
-animation = &"dead"
+animation = &"idle"
 autoplay = "idle"
 
 [node name="ColorRect" type="ColorRect" parent="AnimatedSprite2D" unique_id=2064036705]
@@ -193,6 +229,18 @@ debug_color = Color(0.2659064, 0.61953753, 0.3829105, 0.41960785)
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=2027702081]
 position = Vector2(25, 5)
+
+[node name="GameEndEffect" type="Node2D" parent="." unique_id=1832441421]
+
+[node name="ColorRect" type="ColorRect" parent="GameEndEffect" unique_id=1805596624]
+offset_left = -66.0
+offset_top = -58.0
+offset_right = 1352.0
+offset_bottom = 800.0
+color = Color(0, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="GameEndEffect" unique_id=1805383133]
+libraries/ = SubResource("AnimationLibrary_ivps1")
 
 [connection signal="timeout" from="HurtTimer" to="." method="_on_hurt_timer_timeout"]
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
