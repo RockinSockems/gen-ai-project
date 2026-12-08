@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="48" viewBox="0 0 288 48" shape-rendering="crispEdges">
+  <title>Six-frame pixel-art enemy destruction explosion</title>
+  <desc>Transparent 48 by 48 frames: a bright flare expands and fades into small sparks.</desc>
+  <defs>
+    <g id="burst-1">
+      <path fill="#d87532" d="M24 14h4v5h5v4h-5v4h-4v-4h-5v-4h5z"/>
+      <path fill="#ffad42" d="M23 16h4v5h5v3h-5v4h-3v-4h-5v-3h4z"/>
+      <rect x="23" y="19" width="4" height="4" fill="#fff2b3"/>
+      <rect x="13" y="21" width="4" height="2" fill="#ffdb75"/><rect x="31" y="24" width="4" height="2" fill="#ffad42"/>
+      <rect x="24" y="8" width="2" height="4" fill="#16c6d1"/><rect x="22" y="32" width="2" height="4" fill="#16c6d1"/>
+    </g>
+    <g id="burst-2">
+      <path fill="#a84b22" d="M21 9h5v5h6v5h5v5h-5v6h-5v5h-5v-5h-6v-5h-5v-5h5v-6h5z"/>
+      <path fill="#ffad42" d="M22 12h4v5h5v4h5v3h-5v5h-4v5h-4v-5h-5v-5h-4v-3h4v-5h4z"/>
+      <path fill="#ffdb75" d="M22 17h5v4h5v4h-5v5h-4v-5h-5v-4h4z"/>
+      <rect x="22" y="21" width="5" height="5" fill="#fff2b3"/>
+      <rect x="8" y="18" width="4" height="2" fill="#16c6d1"/><rect x="36" y="28" width="4" height="2" fill="#16c6d1"/>
+    </g>
+    <g id="burst-3">
+      <path fill="#a84b22" d="M22 4h5v7l5-3 2 6 7-2-2 7 6 3-6 4 3 6-8-1-2 8-5-6-6 5-1-8-8 1 3-7-6-4 6-4-2-7 8 2z"/>
+      <path fill="#ffad42" d="M22 8h4v7l5-3 2 6 6-1-2 6 5 3-6 3 2 5-6-2-3 6-4-5-5 4v-7l-6 1 3-6-5-3 6-3-1-6 6 2z"/>
+      <path fill="#ffdb75" d="M22 14h5v4l5-2 1 5 5 2-5 3 1 4-5-2-3 4-3-4-5 2 2-5-4-3 5-2z"/>
+      <rect x="22" y="19" width="6" height="6" fill="#fff2b3"/>
+      <rect x="6" y="13" width="4" height="2" fill="#16c6d1"/><rect x="38" y="12" width="4" height="2" fill="#ffdb75"/>
+    </g>
+    <g id="burst-4">
+      <path fill="#d87532" d="M20 8h5v5h6v5h5v5h-4v6h-6v5h-5v-5h-6v-6h-5v-5h5v-5h5z"/>
+      <path fill="#ffad42" d="M21 12h4v5h5v4h5v3h-5v5h-5v4h-4v-5h-5v-5h-4v-3h5v-5h4z"/>
+      <path fill="#ffdb75" d="M22 17h5v3h4v5h-5v5h-4v-5h-5v-4h5z"/>
+      <path fill="#fff2b3" d="M22 20h5v5h-5z"/>
+      <rect x="7" y="27" width="4" height="2" fill="#16c6d1"/><rect x="37" y="16" width="4" height="2" fill="#16c6d1"/>
+    </g>
+    <g id="burst-5">
+      <path fill="#d87532" d="M17 13h4v4h5v-3h4v5h4v4h-5v4h-5v4h-4v-6h-5v-4h4z"/>
+      <path fill="#ffad42" d="M19 16h4v4h6v4h-5v5h-3v-5h-5v-4h3z"/>
+      <rect x="21" y="20" width="5" height="4" fill="#ffdb75"/>
+      <rect x="8" y="12" width="3" height="3" fill="#ffad42"/><rect x="35" y="11" width="3" height="3" fill="#16c6d1"/>
+      <rect x="37" y="31" width="3" height="3" fill="#ffdb75"/><rect x="10" y="34" width="3" height="2" fill="#16c6d1"/>
+    </g>
+    <g id="burst-6">
+      <rect x="13" y="14" width="3" height="3" fill="#ffad42"/><rect x="17" y="11" width="2" height="2" fill="#ffdb75"/>
+      <rect x="29" y="13" width="3" height="2" fill="#16c6d1"/><rect x="33" y="18" width="3" height="3" fill="#ffad42"/>
+      <rect x="29" y="29" width="3" height="3" fill="#ffdb75"/><rect x="21" y="34" width="2" height="3" fill="#16c6d1"/>
+      <rect x="12" y="27" width="3" height="2" fill="#d87532"/><rect x="22" y="20" width="4" height="4" fill="#ffad42"/>
+      <rect x="23" y="21" width="2" height="2" fill="#fff2b3"/>
+    </g>
+  </defs>
+  <g transform="translate(0 0)"><use href="#burst-1"/></g>
+  <g transform="translate(48 0)"><use href="#burst-2"/></g>
+  <g transform="translate(96 0)"><use href="#burst-3"/></g>
+  <g transform="translate(144 0)"><use href="#burst-4"/></g>
+  <g transform="translate(192 0)"><use href="#burst-5"/></g>
+  <g transform="translate(240 0)"><use href="#burst-6"/></g>
+</svg>

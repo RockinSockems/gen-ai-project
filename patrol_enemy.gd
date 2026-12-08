@@ -54,15 +54,14 @@ func die():
 	velocity = Vector2.ZERO
 	set_physics_process(false)
 	set_process(false)
+	$AnimatedSprite2D.play("dead")
 
 func _disabled_collisions():
 	for child in get_children():
 		if child is CollisionShape2D:
 			child.disabled = true
 
-
-
-#4:08:16
+#TODO: Fix the bullet not properly colliding with the enemy when its turned around.
 
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
@@ -72,3 +71,4 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		else:
 			enemy_HP -= 1
 			#Make flashing animation here
+			$AnimatedSprite2D/AnimationPlayer.play("hurting")
