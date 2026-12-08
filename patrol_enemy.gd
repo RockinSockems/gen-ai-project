@@ -55,6 +55,11 @@ func die():
 	set_physics_process(false)
 	set_process(false)
 	$AnimatedSprite2D.play("dead")
+	$Timer.stop()
+	#wait for animation to finish
+	await $AnimatedSprite2D.animation_finished
+	queue_free()
+	
 
 func _disabled_collisions():
 	for child in get_children():
