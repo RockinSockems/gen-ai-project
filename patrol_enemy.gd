@@ -5,6 +5,8 @@ extends CharacterBody2D
 var direction: int = 1
 var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 const JUMP_VELOCITY = -400.0
+var is_dead = false
+@export var enemy_HP: int = 1
 
 @onready var floor_checker: RayCast2D = $FloorChecker
 #@onready var sprite: Sprite2D = $AnimatedSprite2D
@@ -18,6 +20,7 @@ func _physics_process(delta: float) -> void:
 	# Turn around if the raycast stops hitting the floor or if we hit a wall
 	if is_on_floor() and (not floor_checker.is_colliding() or is_on_wall()):
 		flip()
+		$Timer.start()
 
 	# Move the enemy
 	velocity.x = direction * speed
@@ -32,3 +35,40 @@ func flip() -> void:
 	
 	# Move the raycast to the other side of the enemy
 	floor_checker.position.x = abs(floor_checker.position.x) * direction
+
+
+func _on_timer_timeout() -> void:
+	flip()
+
+func _process(delta):
+	if Global.game_win == true:
+		die()
+
+
+
+func die():
+	if is_dead == true:
+		return
+	is_dead = true
+	call_deferred("_disabled_collisions")
+	velocity = Vector2.ZERO
+	set_physics_process(false)
+	set_process(false)
+	$AnimatedSprite2D.play("dead")
+
+func _disabled_collisions():
+	for child in get_children():
+		if child is CollisionShape2D:
+			child.disabled = true
+
+#TODO: Fix the bullet not properly colliding with the enemy when its turned around.
+
+
+func _on_area_2d_area_entered(area: Area2D) -> void:
+	if area.is_in_group("PBullets"):
+		if enemy_HP <= 1:
+			die()
+		else:
+			enemy_HP -= 1
+			#Make flashing animation here
+			$AnimatedSprite2D/AnimationPlayer.play("hurting")

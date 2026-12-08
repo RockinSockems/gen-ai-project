@@ -2,9 +2,34 @@
 
 [ext_resource type="Texture2D" uid="uid://doneagbifhcaw" path="res://Art/enemy_patrol_walk.svg" id="1_b4kdf"]
 [ext_resource type="Script" uid="uid://dhfmxttxj6fuf" path="res://patrol_enemy.gd" id="1_e1ywl"]
+[ext_resource type="Texture2D" uid="uid://bnmnoqhp23wl7" path="res://Art/enemy_explosion.svg" id="2_7i1na"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wvgxr"]
 size = Vector2(35, 61)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x8xim"]
+atlas = ExtResource("2_7i1na")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xcrep"]
+atlas = ExtResource("2_7i1na")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_14o6i"]
+atlas = ExtResource("2_7i1na")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0566t"]
+atlas = ExtResource("2_7i1na")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xogr8"]
+atlas = ExtResource("2_7i1na")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ao7o"]
+atlas = ExtResource("2_7i1na")
+region = Rect2(240, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_b4kdf"]
 atlas = ExtResource("1_b4kdf")
@@ -26,6 +51,29 @@ region = Rect2(384, 0, 128, 128)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_x8xim")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xcrep")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_14o6i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0566t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xogr8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ao7o")
+}],
+"loop": 0,
+"name": &"dead",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_b4kdf")
 }, {
 "duration": 1.0,
@@ -42,19 +90,101 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="patrolEnemy" type="CharacterBody2D" unique_id=204770301]
+[sub_resource type="Animation" id="Animation_7i1na"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_6vpow"]
+resource_name = "hurting"
+length = 0.39999999999999997
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0.20392157, 0, 0.63529414), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_x8xim"]
+resource_name = "idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xcrep"]
+_data = {
+&"RESET": SubResource("Animation_7i1na"),
+&"hurting": SubResource("Animation_6vpow"),
+&"idle": SubResource("Animation_x8xim")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e1ywl"]
+size = Vector2(33, 54)
+
+[node name="patrolEnemy" type="CharacterBody2D" unique_id=204770301 groups=["Enemies"]]
 script = ExtResource("1_e1ywl")
 speed = 200.0
-metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1870792397]
 position = Vector2(0.5, -5.5)
 shape = SubResource("RectangleShape2D_wvgxr")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=557067824]
+clip_children = 2
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_dldsr")
 autoplay = "default"
 
+[node name="ColorRect" type="ColorRect" parent="AnimatedSprite2D" unique_id=837817294]
+offset_left = -18.0
+offset_top = -37.0
+offset_right = 21.0
+offset_bottom = 27.0
+color = Color(1, 1, 1, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimatedSprite2D" unique_id=521073348]
+libraries/ = SubResource("AnimationLibrary_xcrep")
+speed_scale = 2.854
+
 [node name="FloorChecker" type="RayCast2D" parent="." unique_id=2091081874]
 position = Vector2(20.8, 0)
+
+[node name="Timer" type="Timer" parent="." unique_id=514976745]
+wait_time = 2.5
+autostart = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1199779307]
+
+[node name="Hitbox" type="CollisionShape2D" parent="Area2D" unique_id=2117570258]
+position = Vector2(0.5, -2)
+shape = SubResource("RectangleShape2D_e1ywl")
+debug_color = Color(0.95353204, 0.18371597, 0.30403778, 0.41960785)
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

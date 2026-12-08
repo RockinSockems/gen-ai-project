@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c3ae2x5mwevpo"]
 
 [ext_resource type="Script" uid="uid://brchwtmb238vf" path="res://player.gd" id="1_1jxqw"]
+[ext_resource type="Texture2D" uid="uid://bnmnoqhp23wl7" path="res://Art/enemy_explosion.svg" id="2_b26j0"]
 [ext_resource type="Texture2D" uid="uid://c1mjtkmkh5m31" path="res://Art/player_idle.png" id="2_dw050"]
 [ext_resource type="Texture2D" uid="uid://bf0g2htfkmhec" path="res://Art/player_jump.png" id="3_b26j0"]
 [ext_resource type="Texture2D" uid="uid://c4cjpxxst5hlg" path="res://Art/player_walk_1.png" id="4_n7ghd"]
@@ -9,10 +10,57 @@
 [ext_resource type="Texture2D" uid="uid://csdtufvl3q51j" path="res://Art/player_walk_4.png" id="7_urp6f"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wvgxr"]
-size = Vector2(39, 66)
+size = Vector2(38, 66)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n7ghd"]
+atlas = ExtResource("2_b26j0")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nvl01"]
+atlas = ExtResource("2_b26j0")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ivps1"]
+atlas = ExtResource("2_b26j0")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_urp6f"]
+atlas = ExtResource("2_b26j0")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bwjto"]
+atlas = ExtResource("2_b26j0")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_606se"]
+atlas = ExtResource("2_b26j0")
+region = Rect2(240, 0, 48, 48)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_wvgxr"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n7ghd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nvl01")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ivps1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_urp6f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bwjto")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_606se")
+}],
+"loop": 1,
+"name": &"dead",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("2_dw050")
@@ -47,16 +95,106 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="Animation" id="Animation_1jxqw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_dw050"]
+resource_name = "hurting"
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0, 0, 0.72156864), Color(1, 1, 1, 0.72156864)]
+}
+
+[sub_resource type="Animation" id="Animation_b26j0"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_n7ghd"]
+_data = {
+&"RESET": SubResource("Animation_1jxqw"),
+&"hurting": SubResource("Animation_dw050"),
+&"idle": SubResource("Animation_b26j0")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1jxqw"]
+size = Vector2(34, 64)
+
 [node name="Player" type="CharacterBody2D" unique_id=1516480635]
 script = ExtResource("1_1jxqw")
-metadata/_edit_group_ = true
+fire_rate = 0.26
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=338857953]
-position = Vector2(-0.5, 2)
+position = Vector2(0, 2)
 shape = SubResource("RectangleShape2D_wvgxr")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1387668302]
+clip_children = 2
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_wvgxr")
-animation = &"idle"
+animation = &"dead"
 autoplay = "idle"
+
+[node name="ColorRect" type="ColorRect" parent="AnimatedSprite2D" unique_id=2064036705]
+offset_left = -20.0
+offset_top = -31.0
+offset_right = 20.0
+offset_bottom = 35.0
+color = Color(1, 1, 1, 0)
+
+[node name="AnimationPlayerHurt" type="AnimationPlayer" parent="." unique_id=1497450289]
+libraries/ = SubResource("AnimationLibrary_n7ghd")
+speed_scale = 0.5
+
+[node name="HurtTimer" type="Timer" parent="." unique_id=216783732]
+wait_time = 1.5
+one_shot = true
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=363252428]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1423043651]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_1jxqw")
+debug_color = Color(0.2659064, 0.61953753, 0.3829105, 0.41960785)
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=2027702081]
+position = Vector2(25, 5)
+
+[connection signal="timeout" from="HurtTimer" to="." method="_on_hurt_timer_timeout"]
+[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
+[connection signal="body_exited" from="Hitbox" to="." method="_on_hitbox_body_exited"]
