@@ -137,3 +137,7 @@ shape = SubResource("RectangleShape2D_dldsr")
 [node name="Checkpoint" parent="." unique_id=548258101 instance=ExtResource("6_1ainy")]
 position = Vector2(768, 346)
 metadata/_edit_group_ = true
+
+[node name="Checkpoint2" parent="." unique_id=1142531179 instance=ExtResource("6_1ainy")]
+position = Vector2(231, 590)
+metadata/_edit_group_ = true
