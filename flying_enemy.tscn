@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cmojkrq64awml" path="res://flying_enemy.gd" id="1_2t4jl"]
 [ext_resource type="Texture2D" uid="uid://c8ijbayujd62u" path="res://Art/flying_enemy_spritesheet.svg" id="1_yp6i7"]
+[ext_resource type="Texture2D" uid="uid://bnmnoqhp23wl7" path="res://Art/enemy_explosion.svg" id="3_ve0v3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pw8eh"]
 radius = 16.492422
@@ -13,6 +14,30 @@ region = Rect2(64, 64, 64, 64)
 [sub_resource type="AtlasTexture" id="AtlasTexture_ve0v3"]
 atlas = ExtResource("1_yp6i7")
 region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x8xim"]
+atlas = ExtResource("3_ve0v3")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xcrep"]
+atlas = ExtResource("3_ve0v3")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_14o6i"]
+atlas = ExtResource("3_ve0v3")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0566t"]
+atlas = ExtResource("3_ve0v3")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xogr8"]
+atlas = ExtResource("3_ve0v3")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ao7o"]
+atlas = ExtResource("3_ve0v3")
+region = Rect2(240, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4apei"]
 atlas = ExtResource("1_yp6i7")
@@ -47,6 +72,29 @@ animations = [{
 "loop": 1,
 "name": &"Rise",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x8xim")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xcrep")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_14o6i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0566t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xogr8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ao7o")
+}],
+"loop": 0,
+"name": &"dead",
+"speed": 15.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -120,7 +168,7 @@ _data = {
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_15q6v"]
-radius = 12.165525
+radius = 14.035668
 
 [node name="flying_enemy" type="CharacterBody2D" unique_id=1553820775 groups=["Enemies"]]
 script = ExtResource("1_2t4jl")
@@ -133,6 +181,7 @@ shape = SubResource("CircleShape2D_pw8eh")
 clip_children = 2
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_dldsr")
+animation = &"Dive"
 autoplay = "default"
 metadata/_edit_group_ = true
 
@@ -158,5 +207,14 @@ debug_color = Color(0.94300884, 0.17723694, 0.41599974, 0.41960785)
 wait_time = 2.5
 autostart = true
 
+[node name="WallChecker" type="RayCast2D" parent="." unique_id=1933462160]
+position = Vector2(-18, -1)
+rotation = 1.5707964
+target_position = Vector2(1.0000004, 7)
+
+[node name="AttackCooldown" type="Timer" parent="." unique_id=1325288569]
+one_shot = true
+
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="AttackCooldown" to="." method="_on_attack_cooldown_timeout"]

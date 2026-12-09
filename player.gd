@@ -67,8 +67,14 @@ func _process(delta: float) -> void:
 		get_tree().reload_current_scene()
 		return
 	
-	if in_enemy == true and hurting == false:
-		player_hit()
+	if not hurting and not endGame:
+		for body in $Hitbox.get_overlapping_bodies():
+			if body.is_in_group("Enemies"):
+				player_hit(body)
+				break
+	
+	#if in_enemy == true and hurting == false:
+		#player_hit()
 		
 
 func shoot():
@@ -94,12 +100,26 @@ func shoot():
 		can_shoot = true
 		is_shooting = false
 
-func player_hit():
+#func player_hit():
+	#hurting = true
+	#hurt_anim.play("hurting")
+	##$Camera2D.shake()
+	#$HurtTimer.start()
+	#Global.health -= 1
+	#Global.health_changed.emit()
+
+func player_hit(enemy: Node2D) -> void:
+	if hurting or endGame or Global.health <= 0:
+		return
+
 	hurting = true
 	hurt_anim.play("hurting")
-	#$Camera2D.shake()
 	$HurtTimer.start()
 	Global.health -= 1
+
+	if enemy.has_method("on_player_damaged"):
+		enemy.on_player_damaged()
+
 	Global.health_changed.emit()
 
 func game_end():
@@ -123,9 +143,10 @@ func _disabled_collisions():
 
 func _on_hitbox_body_entered(body: Node2D):
 	if body.is_in_group("Enemies"):
-		in_enemy = true
-		if hurting == false and endGame == false:
-			player_hit()
+		player_hit(body)
+		#in_enemy = true
+		#if hurting == false and endGame == false:
+			#player_hit(body)
 
 func _on_hitbox_area_entered(area: Area2D):
 	if area.is_in_group("Boss"):
@@ -141,10 +162,10 @@ func _on_hurt_timer_timeout():
 	hurting = false
 	hurt_anim.play("idle")
 
-
-func _on_hitbox_body_exited(body: Node2D):
-	if body.is_in_group("Enemies"):
-		in_enemy = false
+#Disconnect and remove?
+#func _on_hitbox_body_exited(body: Node2D):
+	#if body.is_in_group("Enemies"):
+		#in_enemy = false
 
 func respawn() -> void:
 	global_position = Global.get_respawn_position()
