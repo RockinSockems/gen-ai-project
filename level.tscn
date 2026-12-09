@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bpi4tr3ldrlmf" path="res://Art/level_goal.png" id="5_1ainy"]
 [ext_resource type="Script" uid="uid://bd6fa4bynj8d0" path="res://goal.gd" id="5_n6hdu"]
 [ext_resource type="PackedScene" uid="uid://nor5opo31tu" path="res://checkpoint.tscn" id="6_1ainy"]
+[ext_resource type="PackedScene" uid="uid://c1sntu14shltg" path="res://flying_enemy.tscn" id="7_n6hdu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vonw3"]
 texture = ExtResource("1_u52ul")
@@ -140,4 +141,8 @@ metadata/_edit_group_ = true
 
 [node name="Checkpoint2" parent="." unique_id=1142531179 instance=ExtResource("6_1ainy")]
 position = Vector2(231, 590)
+metadata/_edit_group_ = true
+
+[node name="flying_enemy" parent="." unique_id=1553820775 instance=ExtResource("7_n6hdu")]
+position = Vector2(420, 277)
 metadata/_edit_group_ = true

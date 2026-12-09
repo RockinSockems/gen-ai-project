@@ -4,7 +4,7 @@ extends CharacterBody2D
 @export var speed: float = 300.0
 var direction: int = 1
 var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
-const JUMP_VELOCITY = -400.0
+#const JUMP_VELOCITY = -400.0
 var is_dead = false
 @export var enemy_HP: int = 1
 @export var score_value: int = 100

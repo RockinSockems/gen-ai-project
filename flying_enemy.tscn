@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c1sntu14shltg"]
 
+[ext_resource type="Script" uid="uid://cmojkrq64awml" path="res://flying_enemy.gd" id="1_2t4jl"]
 [ext_resource type="Texture2D" uid="uid://c8ijbayujd62u" path="res://Art/flying_enemy_spritesheet.svg" id="1_yp6i7"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pw8eh"]
@@ -65,14 +66,97 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="flying_enemy" type="CharacterBody2D" unique_id=1553820775]
+[sub_resource type="Animation" id="Animation_yp6i7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_2t4jl"]
+resource_name = "hurting"
+length = 0.39999999999999997
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0.17254902, 0.13725491, 0.627451), Color(1, 0.17254902, 0.13725491, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ve0v3"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4apei"]
+_data = {
+&"RESET": SubResource("Animation_yp6i7"),
+&"hurting": SubResource("Animation_2t4jl"),
+&"idle": SubResource("Animation_ve0v3")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_15q6v"]
+radius = 12.165525
+
+[node name="flying_enemy" type="CharacterBody2D" unique_id=1553820775 groups=["Enemies"]]
+script = ExtResource("1_2t4jl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1453830016]
 position = Vector2(-3, 0)
 shape = SubResource("CircleShape2D_pw8eh")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=125620199]
+clip_children = 2
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_dldsr")
 autoplay = "default"
 metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="AnimatedSprite2D" unique_id=96248668]
+offset_left = -26.0
+offset_top = -25.0
+offset_right = 20.0
+offset_bottom = 17.0
+color = Color(1, 1, 1, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimatedSprite2D" unique_id=1070016808]
+libraries/ = SubResource("AnimationLibrary_4apei")
+speed_scale = 2.902
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1364552656]
+
+[node name="Hitbox" type="CollisionShape2D" parent="Area2D" unique_id=123696545]
+position = Vector2(-3, 1)
+shape = SubResource("CircleShape2D_15q6v")
+debug_color = Color(0.94300884, 0.17723694, 0.41599974, 0.41960785)
+
+[node name="Timer" type="Timer" parent="." unique_id=2065373931]
+wait_time = 2.5
+autostart = true
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
