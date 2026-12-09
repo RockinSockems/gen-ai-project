@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="128" viewBox="0 0 192 128" shape-rendering="crispEdges">
+  <title>Flying enemy sprite sheet</title>
+  <desc>Six transparent pixel-art animation frames arranged in three columns and two rows. Each cell is 64 by 64 pixels.</desc>
+  <defs>
+    <g id="body">
+      <!-- rear stabilizer -->
+      <rect x="10" y="29" width="8" height="6" fill="#102a45"/>
+      <rect x="8" y="30" width="4" height="4" fill="#35b9c5"/>
+      <rect x="13" y="31" width="5" height="2" fill="#77e8df"/>
+      <!-- armored body silhouette -->
+      <rect x="22" y="21" width="13" height="3" fill="#102a45"/>
+      <rect x="18" y="24" width="23" height="4" fill="#102a45"/>
+      <rect x="15" y="28" width="30" height="11" fill="#102a45"/>
+      <rect x="19" y="39" width="22" height="4" fill="#102a45"/>
+      <rect x="24" y="43" width="12" height="3" fill="#102a45"/>
+      <!-- teal armor plates -->
+      <rect x="22" y="24" width="13" height="3" fill="#237e9b"/>
+      <rect x="19" y="27" width="18" height="2" fill="#35b9c5"/>
+      <rect x="18" y="29" width="16" height="7" fill="#237e9b"/>
+      <rect x="21" y="37" width="13" height="3" fill="#35b9c5"/>
+      <rect x="25" y="41" width="9" height="2" fill="#237e9b"/>
+      <!-- face lens and small vents -->
+      <rect x="36" y="28" width="8" height="8" fill="#071729"/>
+      <rect x="38" y="29" width="5" height="5" fill="#ffd34d"/>
+      <rect x="39" y="30" width="2" height="2" fill="#fff2a6"/>
+      <rect x="24" y="31" width="2" height="2" fill="#77e8df"/>
+      <rect x="29" y="31" width="2" height="2" fill="#102a45"/>
+      <rect x="29" y="37" width="5" height="2" fill="#102a45"/>
+    </g>
+    <g id="wings-up">
+      <!-- navy wing silhouettes -->
+      <path d="M19 27H14V22H10V16H7V10H12V13H17V17H22V22H26V27Z" fill="#102a45"/>
+      <path d="M39 27H44V22H48V16H51V10H46V13H41V17H36V22H32V27Z" fill="#102a45"/>
+      <!-- teal wing panels -->
+      <path d="M18 23H14V18H11V13H14V16H19V20H23V24H25V26H20Z" fill="#237e9b"/>
+      <path d="M40 23H44V18H47V13H44V16H39V20H35V24H33V26H38Z" fill="#237e9b"/>
+      <rect x="11" y="14" width="3" height="3" fill="#77e8df"/>
+      <rect x="46" y="14" width="3" height="3" fill="#77e8df"/>
+    </g>
+    <g id="wings-level">
+      <path d="M18 28H12V25H7V21H4V17H10V19H15V22H20V25H25V28Z" fill="#102a45"/>
+      <path d="M40 28H46V25H51V21H54V17H48V19H43V22H38V25H33V28Z" fill="#102a45"/>
+      <path d="M18 26H12V23H8V20H11V22H16V24H22V27Z" fill="#237e9b"/>
+      <path d="M40 26H46V23H50V20H47V22H42V24H36V27Z" fill="#237e9b"/>
+      <rect x="7" y="18" width="4" height="2" fill="#77e8df"/>
+      <rect x="49" y="18" width="4" height="2" fill="#77e8df"/>
+    </g>
+    <g id="wings-down">
+      <path d="M19 29H14V33H10V38H7V44H12V41H17V37H22V33H26V29Z" fill="#102a45"/>
+      <path d="M39 29H44V33H48V38H51V44H46V41H41V37H36V33H32V29Z" fill="#102a45"/>
+      <path d="M18 31H14V35H11V41H14V38H19V35H23V31H25V30H20Z" fill="#237e9b"/>
+      <path d="M40 31H44V35H47V41H44V38H39V35H35V31H33V30H38Z" fill="#237e9b"/>
+      <rect x="11" y="39" width="3" height="3" fill="#77e8df"/>
+      <rect x="46" y="39" width="3" height="3" fill="#77e8df"/>
+    </g>
+    <g id="wings-swept">
+      <path d="M19 29H15V32H10V36H5V40H10V38H16V35H21V32H26V29Z" fill="#102a45"/>
+      <path d="M39 29H43V32H48V36H53V40H48V38H42V35H37V32H32V29Z" fill="#102a45"/>
+      <path d="M18 30H14V33H10V37H14V35H19V33H24V30Z" fill="#237e9b"/>
+      <path d="M40 30H44V33H48V37H44V35H39V33H34V30Z" fill="#237e9b"/>
+      <rect x="7" y="38" width="4" height="2" fill="#77e8df"/>
+      <rect x="49" y="38" width="4" height="2" fill="#77e8df"/>
+    </g>
+  </defs>
+
+  <!-- Flight loop: upstroke, level stroke, downstroke. -->
+  <g transform="translate(0 0)"><use href="#wings-up"/><use href="#body"/></g>
+  <g transform="translate(64 0)"><use href="#wings-level"/><use href="#body"/></g>
+  <g transform="translate(128 0)"><use href="#wings-down"/><use href="#body"/></g>
+
+  <!-- Dive, upward recovery, and hover. -->
+  <g transform="translate(0 64)">
+    <g transform="translate(32 32) rotate(30) scale(.78) translate(-32 -32)"><use href="#wings-swept"/><use href="#body"/></g>
+    <path d="M47 49H51V53H47Z" fill="#ffd34d"/>
+  </g>
+  <g transform="translate(64 64)">
+    <g transform="translate(32 32) rotate(-30) scale(.78) translate(-32 -32)"><use href="#wings-up"/><use href="#body"/></g>
+    <path d="M47 17H51V21H47Z" fill="#77e8df"/>
+  </g>
+  <g transform="translate(128 64)"><use href="#wings-level"/><use href="#body"/></g>
+</svg>

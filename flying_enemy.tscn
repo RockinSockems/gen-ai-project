@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://c1sntu14shltg"]
+
+[ext_resource type="Texture2D" uid="uid://c8ijbayujd62u" path="res://Art/flying_enemy_spritesheet.svg" id="1_yp6i7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pw8eh"]
+radius = 16.492422
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2t4jl"]
+atlas = ExtResource("1_yp6i7")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ve0v3"]
+atlas = ExtResource("1_yp6i7")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4apei"]
+atlas = ExtResource("1_yp6i7")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tc66b"]
+atlas = ExtResource("1_yp6i7")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ph6s"]
+atlas = ExtResource("1_yp6i7")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hdbr1"]
+atlas = ExtResource("1_yp6i7")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dldsr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2t4jl")
+}],
+"loop": 1,
+"name": &"Dive",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ve0v3")
+}],
+"loop": 1,
+"name": &"Rise",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4apei")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tc66b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ph6s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hdbr1")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="flying_enemy" type="CharacterBody2D" unique_id=1553820775]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1453830016]
+position = Vector2(-3, 0)
+shape = SubResource("CircleShape2D_pw8eh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=125620199]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_dldsr")
+autoplay = "default"
+metadata/_edit_group_ = true
