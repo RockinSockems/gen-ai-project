@@ -3,9 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://d2e05os0hwf3k" path="res://Art/Tilemap/godot_level_tileset.svg" id="1_u52ul"]
 [ext_resource type="PackedScene" uid="uid://c3ae2x5mwevpo" path="res://player.tscn" id="2_vonw3"]
 [ext_resource type="PackedScene" uid="uid://dnqbp0gi63a25" path="res://patrol_enemy.tscn" id="3_oi3di"]
-[ext_resource type="Texture2D" uid="uid://r3kak1vn2okj" path="res://Art/checkpoint_beacon.png" id="4_f2txt"]
 [ext_resource type="Texture2D" uid="uid://bpi4tr3ldrlmf" path="res://Art/level_goal.png" id="5_1ainy"]
 [ext_resource type="Script" uid="uid://bd6fa4bynj8d0" path="res://goal.gd" id="5_n6hdu"]
+[ext_resource type="PackedScene" uid="uid://nor5opo31tu" path="res://checkpoint.tscn" id="6_1ainy"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vonw3"]
 texture = ExtResource("1_u52ul")
@@ -121,11 +121,6 @@ collision_layer = 2
 collision_mask = 2
 enemy_HP = 2
 
-[node name="Checkpoint" type="Sprite2D" parent="." unique_id=1809963315]
-texture_filter = 1
-position = Vector2(755, 359)
-texture = ExtResource("4_f2txt")
-
 [node name="Goal" type="Area2D" parent="." unique_id=363613491 groups=["win"]]
 position = Vector2(1038, 262)
 script = ExtResource("5_n6hdu")
@@ -138,3 +133,7 @@ texture = ExtResource("5_1ainy")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Goal" unique_id=1710044961]
 position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_dldsr")
+
+[node name="Checkpoint" parent="." unique_id=548258101 instance=ExtResource("6_1ainy")]
+position = Vector2(768, 346)
+metadata/_edit_group_ = true

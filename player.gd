@@ -14,6 +14,9 @@ var endGame = false
 var can_shoot = true
 var is_shooting = false
 
+func _ready() -> void:
+	Global.starting_position = global_position
+	respawn()
 
 func _physics_process(delta: float) -> void:
 	if Global.game_over != true:
@@ -59,6 +62,10 @@ func _physics_process(delta: float) -> void:
 func _process(delta: float) -> void:
 	if Global.health <= 0:
 		game_end()
+		await get_tree().create_timer(1.0).timeout
+		Global.reset_values()
+		get_tree().reload_current_scene()
+		return
 	
 	if in_enemy == true and hurting == false:
 		player_hit()
@@ -102,10 +109,12 @@ func game_end():
 		call_deferred("_disabled_collisions")
 		if Global.game_win != true:
 			$AnimatedSprite2D.play("dead")
-		
 		$GameEndEffect/AnimationPlayer.play("end")
+		#await $GameEndEffect/AnimationPlayer.animation_finished
 		endGame = true
+	#await get_tree().create_timer(1.0).timeout
 	return
+	
 
 func _disabled_collisions():
 	$CollisionShape2D.disabled = true
@@ -136,3 +145,6 @@ func _on_hurt_timer_timeout():
 func _on_hitbox_body_exited(body: Node2D):
 	if body.is_in_group("Enemies"):
 		in_enemy = false
+
+func respawn() -> void:
+	global_position = Global.get_respawn_position()

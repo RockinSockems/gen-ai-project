@@ -9,14 +9,16 @@ var health = 3
 var score: int = 0
 var in_boss_fight = false
 var dead_boss = false
+var checkpoints: Array[Vector2] = []
+var starting_position: Vector2
 
 func reset_values():
-	var game_over = false
-	var game_win = false
-	var health = 3
-	#var coins = 0
-	var in_boss_fight = false
-	var dead_boss = false
+	game_over = false
+	game_win = false
+	health = 3
+	score = 0
+	in_boss_fight = false
+	dead_boss = false
 
 
 # Called when the node enters the scene tree for the first time.
@@ -31,3 +33,11 @@ func _process(delta: float) -> void:
 func add_score(points: int) -> void:
 	score += points
 	score_changed.emit(score)
+
+func save_checkpoint(position: Vector2) -> void:
+	checkpoints.push_back(position)
+
+func get_respawn_position() -> Vector2:
+	if checkpoints.is_empty():
+		return starting_position
+	return checkpoints.back()

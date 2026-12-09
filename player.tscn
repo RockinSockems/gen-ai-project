@@ -188,7 +188,7 @@ _data = {
 &"end": SubResource("Animation_nvl01")
 }
 
-[node name="Player" type="CharacterBody2D" unique_id=1516480635]
+[node name="Player" type="CharacterBody2D" unique_id=1516480635 groups=["Player"]]
 z_index = 5
 script = ExtResource("1_1jxqw")
 fire_rate = 0.26

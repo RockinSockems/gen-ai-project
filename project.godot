@@ -45,6 +45,7 @@ enabled=PackedStringArray("res://addons/curved_lines_2d/plugin.cfg")
 Enemies=""
 PBullets=""
 win=""
+Player=""
 
 [input]
 
