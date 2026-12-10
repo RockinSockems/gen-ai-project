@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cygw47orhigew"]
+
+[ext_resource type="Theme" uid="uid://bd4ppklpwu68k" path="res://Art/Menu Themes/title_theme1.tres" id="1_v6p8y"]
+
+[node name="Title_Screen" type="Control" unique_id=631909412]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=816546159]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=2120662145]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme = ExtResource("1_v6p8y")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer" unique_id=1659216283]
+layout_mode = 2
+theme = ExtResource("1_v6p8y")
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=2084525324]
+layout_mode = 2
+theme = ExtResource("1_v6p8y")
+text = "Jayvon's Gen AI Godot Project"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1542298974]
+layout_mode = 2
+theme = ExtResource("1_v6p8y")
+text = "New Game"
+
+[node name="Button2" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1363460855]
+layout_mode = 2
+text = "Settings"
+
+[node name="Button3" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=87583525]
+layout_mode = 2
+text = "Quit"

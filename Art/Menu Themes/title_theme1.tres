@@ -1,0 +1,22 @@
+[gd_resource type="Theme" format=3 uid="uid://bd4ppklpwu68k"]
+
+[ext_resource type="StyleBox" uid="uid://dx564loigicry" path="res://Art/Menu Themes/button_primary.tres" id="1_4kj7c"]
+[ext_resource type="StyleBox" uid="uid://bux74ool8q48" path="res://Art/Menu Themes/title_style_primary.tres" id="1_xemmm"]
+[ext_resource type="FontFile" uid="uid://dn362s32lf6cw" path="res://Fonts/Audiowide-Regular.ttf" id="3_yc3cp"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fc2ph"]
+content_margin_bottom = 20.0
+
+[resource]
+default_font = ExtResource("3_yc3cp")
+default_font_size = 20
+Button/colors/font_color = Color(0.05600819, 0.10382893, 0.40510046, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/font_sizes/font_size = 35
+Button/styles/normal = ExtResource("1_4kj7c")
+Label/colors/font_shadow_color = Color(0, 0, 0, 0.9647059)
+Label/font_sizes/font_size = 50
+Label/styles/normal = SubResource("StyleBoxEmpty_fc2ph")
+PanelContainer/styles/panel = ExtResource("1_xemmm")
+VBoxContainer/constants/separation = 20
