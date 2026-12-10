@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://wrvhmp5vg48g"]
+
+[ext_resource type="Theme" uid="uid://bd4ppklpwu68k" path="res://Art/Menu Themes/title_theme1.tres" id="1_l2arl"]
+
+[node name="WinScreen" type="Control" unique_id=42953241]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=679491278]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=1080851185]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme = ExtResource("1_l2arl")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer" unique_id=28261423]
+layout_mode = 2
+theme = ExtResource("1_l2arl")
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1660349816]
+layout_mode = 2
+theme = ExtResource("1_l2arl")
+text = "You Win!"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=323864079]
+layout_mode = 2
+theme = ExtResource("1_l2arl")
+text = "Retry"
+
+[node name="Button2" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=195585092]
+layout_mode = 2
+text = "Back to Title"
+
+[node name="Button3" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=102822815]
+layout_mode = 2
+text = "Quit"

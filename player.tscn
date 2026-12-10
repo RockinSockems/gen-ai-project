@@ -241,6 +241,7 @@ offset_bottom = 350.0
 color = Color(0, 0, 0, 0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="GameEndEffect" unique_id=1805383133]
+process_mode = 3
 libraries/ = SubResource("AnimationLibrary_ivps1")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1719684888]

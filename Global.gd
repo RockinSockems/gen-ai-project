@@ -11,6 +11,7 @@ var in_boss_fight = false
 var dead_boss = false
 var checkpoints: Array[Vector2] = []
 var starting_position: Vector2
+var skip_title_on_reload: bool = false
 
 func reset_values():
 	game_over = false

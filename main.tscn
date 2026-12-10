@@ -2,6 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://cr75wyelhv2hs" path="res://level.tscn" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://5uc30ulmlauy" path="res://hud.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://cygw47orhigew" path="res://title_screen.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://0p7abu3ib1d1" path="res://pause_screen.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://bduharokpqqr4" path="res://game_over.tscn" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://wrvhmp5vg48g" path="res://win_screen.tscn" id="6_272bh"]
+[ext_resource type="Script" uid="uid://bceinwc6kwq6" path="res://menu_manager.gd" id="7_5vw27"]
 
 [node name="Main" type="Node2D" unique_id=432569225]
 position = Vector2(56, 193)
@@ -10,3 +15,18 @@ position = Vector2(56, 193)
 
 [node name="LevelRoot" parent="." unique_id=2030895170 instance=ExtResource("2_0xm2m")]
 position = Vector2(-23, -155)
+
+[node name="Menus" type="CanvasLayer" parent="." unique_id=466126494]
+process_mode = 3
+
+[node name="Title_Screen" parent="Menus" unique_id=631909412 instance=ExtResource("3_h2yge")]
+
+[node name="PauseScreen" parent="Menus" unique_id=3871502 instance=ExtResource("4_1bvp3")]
+
+[node name="GameOver" parent="Menus" unique_id=948335135 instance=ExtResource("5_lquwl")]
+
+[node name="WinScreen" parent="Menus" unique_id=42953241 instance=ExtResource("6_272bh")]
+
+[node name="MenuManager" type="Node" parent="." unique_id=1334185439]
+process_mode = 3
+script = ExtResource("7_5vw27")

@@ -39,6 +39,7 @@ theme = ExtResource("1_v6p8y")
 text = "New Game"
 
 [node name="Button2" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1363460855]
+visible = false
 layout_mode = 2
 text = "Settings"
 

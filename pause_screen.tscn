@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://0p7abu3ib1d1"]
+
+[ext_resource type="Theme" uid="uid://bd4ppklpwu68k" path="res://Art/Menu Themes/title_theme1.tres" id="1_gkx8r"]
+
+[node name="PauseScreen" type="Control" unique_id=3871502]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1575517623]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=227402664]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme = ExtResource("1_gkx8r")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer" unique_id=86275447]
+layout_mode = 2
+theme = ExtResource("1_gkx8r")
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1373520260]
+layout_mode = 2
+theme = ExtResource("1_gkx8r")
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=331131274]
+layout_mode = 2
+theme = ExtResource("1_gkx8r")
+text = "Resume"
+
+[node name="Button2" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=536434914]
+layout_mode = 2
+text = "Retry"
+
+[node name="Button3" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=650092931]
+layout_mode = 2
+text = "Quit"

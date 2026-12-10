@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+signal run_ended(won: bool)
 
 @export var SPEED = 300.0
 @export var JUMP_VELOCITY = -850.0
@@ -62,9 +63,9 @@ func _physics_process(delta: float) -> void:
 func _process(delta: float) -> void:
 	if Global.health <= 0:
 		game_end()
-		await get_tree().create_timer(1.0).timeout
-		Global.reset_values()
-		get_tree().reload_current_scene()
+		#await get_tree().create_timer(1.0).timeout
+		#Global.reset_values()
+		#get_tree().reload_current_scene()
 		return
 	
 	if not hurting and not endGame:
@@ -132,6 +133,7 @@ func game_end():
 		$GameEndEffect/AnimationPlayer.play("end")
 		#await $GameEndEffect/AnimationPlayer.animation_finished
 		endGame = true
+		run_ended.emit(Global.game_win)
 	#await get_tree().create_timer(1.0).timeout
 	return
 	
