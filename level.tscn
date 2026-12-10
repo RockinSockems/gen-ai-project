@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://bd6fa4bynj8d0" path="res://goal.gd" id="5_n6hdu"]
 [ext_resource type="PackedScene" uid="uid://nor5opo31tu" path="res://checkpoint.tscn" id="6_1ainy"]
 [ext_resource type="PackedScene" uid="uid://c1sntu14shltg" path="res://flying_enemy.tscn" id="7_n6hdu"]
+[ext_resource type="PackedScene" uid="uid://l0hrmpopddd8" path="res://moving_platform_1.tscn" id="8_km5ld"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vonw3"]
 texture = ExtResource("1_u52ul")
@@ -147,4 +148,8 @@ metadata/_edit_group_ = true
 position = Vector2(420, 277)
 collision_layer = 2
 collision_mask = 2
+metadata/_edit_group_ = true
+
+[node name="moving_Platform_1" parent="." unique_id=1169851370 instance=ExtResource("8_km5ld")]
+position = Vector2(310, 381)
 metadata/_edit_group_ = true

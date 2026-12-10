@@ -102,9 +102,11 @@ func _on_player_run_ended(won: bool) -> void:
 	#if error != OK:
 		#push_error("Could not reload Main: %s" % error_string(error))
 
+#TODO: Make retry retry at the checkpoints
+
 func _reload_run(skip_title: bool) -> void:
 	Global.reset_values()
-	Global.checkpoints.clear()
+	#Global.checkpoints.clear()
 	Global.skip_title_on_reload = skip_title
 
 	var error := get_tree().reload_current_scene()
