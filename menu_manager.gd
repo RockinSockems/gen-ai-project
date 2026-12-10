@@ -111,3 +111,14 @@ func _reload_run(skip_title: bool) -> void:
 	if error != OK:
 		Global.skip_title_on_reload = false
 		push_error("Could not reload Main: %s" % error_string(error))
+
+func _input(event: InputEvent) -> void:
+	if not event.is_action_pressed("pause"):
+		return
+
+	get_viewport().set_input_as_handled()
+
+	if active_screen == pause_screen:
+		resume_game()
+	elif active_screen == null and not get_tree().paused:
+		show_menu(&"Pause")
