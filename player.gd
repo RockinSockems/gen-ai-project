@@ -8,6 +8,7 @@ signal run_ended(won: bool)
 
 @onready var hurt_anim: AnimationPlayer = $AnimationPlayerHurt
 @onready var camera: Camera2D = $Camera2D
+@onready var hazard_detector: Area2D = $HazardDetector
 
 var hurting = false
 var in_enemy = false
@@ -18,6 +19,8 @@ var is_shooting = false
 func _ready() -> void:
 	Global.starting_position = global_position
 	respawn()
+	# TileMapLayer physics bodies trigger body_entered on Area2D
+	hazard_detector.body_entered.connect(_on_hazard_entered)
 
 func _physics_process(delta: float) -> void:
 	if Global.game_over != true:
@@ -132,6 +135,8 @@ func game_end():
 	hurt_anim.play("idle")
 	if endGame == false:
 		call_deferred("_disabled_collisions")
+		# Prevent multiple triggers during the same frame
+		hazard_detector.set_deferred("monitoring", false)
 		if Global.game_win != true:
 			$AnimatedSprite2D.play("dead")
 		$GameEndEffect/AnimationPlayer.play("end")
@@ -175,3 +180,6 @@ func _on_hurt_timer_timeout():
 
 func respawn() -> void:
 	global_position = Global.get_respawn_position()
+
+func _on_hazard_entered(_body: Node2D) -> void:
+	game_end()

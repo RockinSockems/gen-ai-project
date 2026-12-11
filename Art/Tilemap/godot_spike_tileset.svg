@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="32" viewBox="0 0 64 32" shape-rendering="crispEdges">
+  <title>16 by 16 instant-kill spike tiles</title>
+  <desc>Transparent platformer atlas with eight 16-pixel tiles: four single-spike variants and four small double-spike variants.</desc>
+  <defs>
+    <g id="single">
+      <path d="M3 14v-3h1V8h1V6h1V4h1V2h2v2h1v2h1v2h1v3h1v3z" fill="#d87532"/>
+      <path d="M7 2h2v2h1v2h1v2h1v3h1v3H8v-3h1V8H8V6H7V4z" fill="#ffad42"/>
+      <path d="M7 3h1v3H7v2H6v3H5v2H4v-2h1V8h1V6h1z" fill="#ffdb75"/>
+    </g>
+    <g id="small">
+      <path d="M0 14v-2h1v-2h1V8h2v2h1v2h1v2z" fill="#d87532"/>
+      <path d="M2 8h2v2h1v2h1v2H3v-2H2v-2H1z" fill="#ffad42"/>
+      <path d="M2 9h1v2H2v2H1v-2h1z" fill="#ffdb75"/>
+    </g>
+  </defs>
+
+  <!-- Top row: single spikes, centered or offset within each 16x16 cell. -->
+  <g transform="translate(0 0)"><use href="#single"/></g>
+  <g transform="translate(16 0)"><use href="#single" transform="translate(-2 0)"/></g>
+  <g transform="translate(32 0)"><use href="#single" transform="translate(2 0)"/></g>
+  <g transform="translate(48 0)"><use href="#single" transform="translate(0 -1)"/></g>
+
+  <!-- Bottom row: pairs of small spikes, with spacing and height variations. -->
+  <g transform="translate(0 16)"><use href="#small" transform="translate(1 0)"/><use href="#small" transform="translate(9 0)"/></g>
+  <g transform="translate(16 16)"><use href="#small" transform="translate(0 1)"/><use href="#small" transform="translate(8 0)"/></g>
+  <g transform="translate(32 16)"><use href="#small" transform="translate(2 0)"/><use href="#small" transform="translate(10 1)"/></g>
+  <g transform="translate(48 16)"><use href="#small" transform="translate(1 1)"/><use href="#small" transform="translate(8 1)"/></g>
+</svg>
