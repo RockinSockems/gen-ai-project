@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://nor5opo31tu" path="res://checkpoint.tscn" id="6_1ainy"]
 [ext_resource type="PackedScene" uid="uid://c1sntu14shltg" path="res://flying_enemy.tscn" id="7_n6hdu"]
 [ext_resource type="PackedScene" uid="uid://l0hrmpopddd8" path="res://moving_platform_1.tscn" id="8_km5ld"]
+[ext_resource type="PackedScene" uid="uid://bbdccye20wao4" path="res://big_moving_platform.tscn" id="9_i2t4f"]
+[ext_resource type="PackedScene" uid="uid://bnkpmju2m3uos" path="res://small_moving_platform.tscn" id="10_8cye3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vonw3"]
 texture = ExtResource("1_u52ul")
@@ -151,5 +153,20 @@ collision_mask = 2
 metadata/_edit_group_ = true
 
 [node name="moving_Platform_1" parent="." unique_id=1169851370 instance=ExtResource("8_km5ld")]
-position = Vector2(310, 381)
+position = Vector2(535, 337)
+travel_offset = Vector2(-150, 0)
 metadata/_edit_group_ = true
+
+[node name="moving_Platform_2" parent="." unique_id=1881348456 instance=ExtResource("8_km5ld")]
+position = Vector2(913, 564)
+travel_offset = Vector2(0, -150)
+metadata/_edit_group_ = true
+
+[node name="BigMovingPlatform" parent="." unique_id=1103429016 instance=ExtResource("9_i2t4f")]
+position = Vector2(270, 265)
+travel_offset = Vector2(0, -100)
+
+[node name="SmallMovingPlatform" parent="." unique_id=951476877 instance=ExtResource("10_8cye3")]
+position = Vector2(311, 456)
+travel_offset = Vector2(-50, 0)
+travel_time = 1.0

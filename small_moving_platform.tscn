@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://bnkpmju2m3uos"]
+
+[ext_resource type="Script" uid="uid://c8ticumms4cxu" path="res://moving_platform_1.gd" id="1_6uwq0"]
+[ext_resource type="Texture2D" uid="uid://d2e05os0hwf3k" path="res://Art/Tilemap/godot_level_tileset.svg" id="2_wkytn"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xvi3j"]
+texture = ExtResource("2_wkytn")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+0:7/0 = 0
+1:7/0 = 0
+2:7/0 = 0
+3:7/0 = 0
+4:7/0 = 0
+5:7/0 = 0
+6:7/0 = 0
+7:7/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_dldsr"]
+sources/0 = SubResource("TileSetAtlasSource_xvi3j")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wvgxr"]
+size = Vector2(48, 16)
+
+[node name="SmallMovingPlatform" type="AnimatableBody2D" unique_id=951476877]
+position = Vector2(-8, 0)
+script = ExtResource("1_6uwq0")
+metadata/_edit_group_ = true
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1246980463]
+texture_filter = 1
+tile_map_data = PackedByteArray(0, 0, 255, 255, 0, 0, 0, 0, 5, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 5, 0, 0, 0, 1, 0, 0, 0, 0, 0, 5, 0, 5, 0, 0, 0)
+tile_set = SubResource("TileSet_dldsr")
+collision_enabled = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=232139651]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_wvgxr")
+one_way_collision_direction = Vector2(0, -1)
