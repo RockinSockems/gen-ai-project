@@ -60,6 +60,10 @@ func _physics_process(delta: float) -> void:
 			return
 	
 
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("down") and is_on_floor():
+		position.y += 1
+
 func _process(delta: float) -> void:
 	if Global.health <= 0:
 		game_end()
