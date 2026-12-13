@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://rdrtxc4r2of7"]
+
+[ext_resource type="Texture2D" uid="uid://cjbaxvn1r8f5c" path="res://Art/boss_enemy_states_no_flash.svg" id="1_0bnu1"]
+[ext_resource type="Script" uid="uid://cvb3hdyq3o4fk" path="res://boss.gd" id="1_6xxrv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2orkt"]
+size = Vector2(215, 278)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6xxrv"]
+atlas = ExtResource("1_0bnu1")
+region = Rect2(0, 0, 724, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0bnu1"]
+atlas = ExtResource("1_0bnu1")
+region = Rect2(724, 0, 724, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_skx2t"]
+atlas = ExtResource("1_0bnu1")
+region = Rect2(1448, 0, 724, 724)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dldsr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6xxrv")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0bnu1")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_skx2t")
+}],
+"loop": 1,
+"name": &"land",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_0bnu1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_6xxrv"]
+resource_name = "hurting"
+length = 0.39999999999999997
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0.10980392, 0.050980393, 0.69803923), Color(1, 0.10980392, 0.050980393, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_skx2t"]
+resource_name = "idle"
+length = 0.39999999999999997
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lnbgr"]
+_data = {
+&"RESET": SubResource("Animation_0bnu1"),
+&"hurting": SubResource("Animation_6xxrv"),
+&"idle": SubResource("Animation_skx2t")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dldsr"]
+size = Vector2(183, 271)
+
+[node name="Boss" type="CharacterBody2D" unique_id=343785780]
+script = ExtResource("1_6xxrv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1522231398]
+position = Vector2(-21.5, 9)
+shape = SubResource("RectangleShape2D_2orkt")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1640948846]
+clip_children = 2
+texture_filter = 1
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_dldsr")
+
+[node name="ColorRect" type="ColorRect" parent="AnimatedSprite2D" unique_id=1424239887]
+offset_left = -272.0
+offset_top = -280.0
+offset_right = 206.0
+offset_bottom = 312.0
+color = Color(1, 1, 1, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimatedSprite2D" unique_id=1701449589]
+libraries/ = SubResource("AnimationLibrary_lnbgr")
+speed_scale = 2.854
+
+[node name="Area2D" type="Area2D" parent="." unique_id=739208351]
+
+[node name="HitBox" type="CollisionShape2D" parent="Area2D" unique_id=1088214702]
+position = Vector2(-31.5, 12.5)
+shape = SubResource("RectangleShape2D_dldsr")
+debug_color = Color(0.9817453, 0.102193944, 0.22886682, 0.41960785)
+
+[node name="DefendTimer" type="Timer" parent="." unique_id=1227340047]
+wait_time = 1.5
+one_shot = true
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=329855605]
+position = Vector2(94, 106)
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="timeout" from="DefendTimer" to="." method="_on_defend_timer_timeout"]

@@ -10,9 +10,13 @@
 [ext_resource type="PackedScene" uid="uid://l0hrmpopddd8" path="res://moving_platform_1.tscn" id="8_km5ld"]
 [ext_resource type="PackedScene" uid="uid://bbdccye20wao4" path="res://big_moving_platform.tscn" id="9_i2t4f"]
 [ext_resource type="PackedScene" uid="uid://bnkpmju2m3uos" path="res://small_moving_platform.tscn" id="10_8cye3"]
+[ext_resource type="PackedScene" uid="uid://rdrtxc4r2of7" path="res://boss.tscn" id="11_2orkt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dldsr"]
 size = Vector2(24, 53)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wvgxr"]
+size = Vector2(26, 827)
 
 [node name="LevelRoot" type="Node2D" unique_id=2030895170]
 
@@ -23,7 +27,7 @@ tile_map_data = PackedByteArray("AAAAAAAAAAAAAAEAAAAAAAEAAAAAAAEAAAAAAAIAAAAAAAE
 tile_set = ExtResource("1_8cye3")
 
 [node name="Player" parent="." unique_id=1516480635 instance=ExtResource("2_vonw3")]
-position = Vector2(13452, 3079)
+position = Vector2(13292, 3080)
 
 [node name="patrolEnemy" parent="." unique_id=204770301 instance=ExtResource("3_oi3di")]
 position = Vector2(1244, 257)
@@ -119,7 +123,7 @@ position = Vector2(11474, 1653)
 metadata/_edit_group_ = true
 
 [node name="Checkpoint7" parent="." unique_id=675113671 instance=ExtResource("6_1ainy")]
-position = Vector2(13665, 3091)
+position = Vector2(13449, 3091)
 metadata/_edit_group_ = true
 
 [node name="Checkpoint3" parent="." unique_id=1800409299 instance=ExtResource("6_1ainy")]
@@ -331,3 +335,18 @@ travel_time = 10.0
 position = Vector2(12437, 2304)
 travel_offset = Vector2(700, 700)
 travel_time = 10.0
+
+[node name="Boss" parent="." unique_id=343785780 instance=ExtResource("11_2orkt")]
+position = Vector2(14951, 3208)
+metadata/_edit_group_ = true
+
+[node name="BossTrigger" type="Area2D" parent="." unique_id=1329884133]
+position = Vector2(14096, 3093)
+collision_layer = 0
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BossTrigger" unique_id=1438540505]
+position = Vector2(-3, -143.5)
+shape = SubResource("RectangleShape2D_wvgxr")
+
+[connection signal="body_entered" from="BossTrigger" to="Boss" method="_on_boss_trigger_body_entered"]
