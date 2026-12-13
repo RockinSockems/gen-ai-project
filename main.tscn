@@ -7,9 +7,35 @@
 [ext_resource type="PackedScene" uid="uid://bduharokpqqr4" path="res://game_over.tscn" id="5_lquwl"]
 [ext_resource type="PackedScene" uid="uid://wrvhmp5vg48g" path="res://win_screen.tscn" id="6_272bh"]
 [ext_resource type="Script" uid="uid://bceinwc6kwq6" path="res://menu_manager.gd" id="7_5vw27"]
+[ext_resource type="Texture2D" uid="uid://bocrvl1rrruun" path="res://Art/parallax_background.png" id="8_5vw27"]
 
 [node name="Main" type="Node2D" unique_id=432569225]
 position = Vector2(56, 193)
+
+[node name="Background" type="Parallax2D" parent="." unique_id=43238800]
+scroll_scale = Vector2(0.1, 0.1)
+repeat_size = Vector2(3344, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=905510809]
+texture_repeat = 2
+position = Vector2(777, 273)
+texture = ExtResource("8_5vw27")
+region_enabled = true
+region_rect = Rect2(0, 0, 3344, 941)
+
+[node name="ColorRect" type="ColorRect" parent="Background" unique_id=1600727938]
+offset_left = -893.0
+offset_top = -1363.0
+offset_right = 96668.195
+offset_bottom = -196.0
+color = Color(0.007843138, 0.10980392, 0.19215687, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Background" unique_id=2108288695]
+offset_left = -893.0
+offset_top = 745.0
+offset_right = 96668.195
+offset_bottom = 1912.0
+color = Color(0.003921569, 0.06666667, 0.15686275, 1)
 
 [node name="HUD" parent="." unique_id=1283679476 instance=ExtResource("2_h2yge")]
 
