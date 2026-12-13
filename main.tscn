@@ -32,7 +32,7 @@ color = Color(0.007843138, 0.10980392, 0.19215687, 1)
 
 [node name="ColorRect2" type="ColorRect" parent="Background" unique_id=2108288695]
 offset_left = -893.0
-offset_top = 745.0
+offset_top = 521.0
 offset_right = 96668.195
 offset_bottom = 1912.0
 color = Color(0.003921569, 0.06666667, 0.15686275, 1)
