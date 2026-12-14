@@ -13,7 +13,6 @@ func _ready() -> void:
 func _physics_process(delta):
 	position.x += speed * delta * direction
 
-#TODO: kill the bullet when it hits the boss
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Enemies"):

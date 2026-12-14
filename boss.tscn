@@ -62,7 +62,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_6xxrv"]
 resource_name = "hurting"
-length = 0.39999999999999997
+length = 0.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -78,7 +78,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_skx2t"]
 resource_name = "idle"
-length = 0.39999999999999997
+length = 0.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -100,10 +100,12 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dldsr"]
-size = Vector2(183, 271)
+size = Vector2(201, 271)
 
-[node name="Boss" type="CharacterBody2D" unique_id=343785780]
+[node name="Boss" type="CharacterBody2D" unique_id=343785780 groups=["Enemies"]]
 script = ExtResource("1_6xxrv")
+high_jump = -1000.0
+jump_speed = 300.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1522231398]
 position = Vector2(-21.5, 9)
@@ -129,16 +131,21 @@ speed_scale = 2.854
 [node name="Area2D" type="Area2D" parent="." unique_id=739208351]
 
 [node name="HitBox" type="CollisionShape2D" parent="Area2D" unique_id=1088214702]
-position = Vector2(-31.5, 12.5)
+position = Vector2(-22.5, 12.5)
 shape = SubResource("RectangleShape2D_dldsr")
 debug_color = Color(0.9817453, 0.102193944, 0.22886682, 0.41960785)
 
 [node name="DefendTimer" type="Timer" parent="." unique_id=1227340047]
-wait_time = 1.5
+wait_time = 2.0
 one_shot = true
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=329855605]
-position = Vector2(94, 106)
+position = Vector2(94, 99)
+
+[node name="LandTimer" type="Timer" parent="." unique_id=1880032517]
+wait_time = 1.5
+one_shot = true
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="timeout" from="DefendTimer" to="." method="_on_defend_timer_timeout"]
+[connection signal="timeout" from="LandTimer" to="." method="_on_land_timer_timeout"]

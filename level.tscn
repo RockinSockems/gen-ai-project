@@ -27,7 +27,7 @@ tile_map_data = PackedByteArray("AAAAAAAAAAAAAAEAAAAAAAEAAAAAAAEAAAAAAAIAAAAAAAE
 tile_set = ExtResource("1_8cye3")
 
 [node name="Player" parent="." unique_id=1516480635 instance=ExtResource("2_vonw3")]
-position = Vector2(13292, 3080)
+position = Vector2(13364, 3076)
 
 [node name="patrolEnemy" parent="." unique_id=204770301 instance=ExtResource("3_oi3di")]
 position = Vector2(1244, 257)
@@ -338,6 +338,8 @@ travel_time = 10.0
 
 [node name="Boss" parent="." unique_id=343785780 instance=ExtResource("11_2orkt")]
 position = Vector2(14951, 3208)
+collision_layer = 2
+collision_mask = 2
 metadata/_edit_group_ = true
 
 [node name="BossTrigger" type="Area2D" parent="." unique_id=1329884133]

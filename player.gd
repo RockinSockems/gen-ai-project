@@ -80,6 +80,9 @@ func _process(delta: float) -> void:
 			if body.is_in_group("Enemies"):
 				player_hit(body)
 				break
+			#if body.is_in_group("BBullets"):
+				#player_hit(body)
+				#break
 	
 	#if in_enemy == true and hurting == false:
 		#player_hit()
@@ -158,6 +161,8 @@ func _on_hitbox_body_entered(body: Node2D):
 		#in_enemy = true
 		#if hurting == false and endGame == false:
 			#player_hit(body)
+	#if body.is_in_group("BBullets"):
+		#player_hit(body)
 
 func _on_hitbox_area_entered(area: Area2D):
 	if area.is_in_group("Boss"):
@@ -168,6 +173,8 @@ func _on_hitbox_area_entered(area: Area2D):
 	if area.is_in_group("win"):
 		Global.add_score($"../Goal".score_value)
 		Global.game_win = true
+	if area.is_in_group("BBullets"):
+		player_hit(area)
 
 func _on_hurt_timer_timeout():
 	hurting = false

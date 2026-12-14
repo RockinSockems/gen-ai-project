@@ -10,31 +10,79 @@ enum State {
 var current_state: State = State.INACTIVE
 @onready var defend_timer: Timer = $DefendTimer
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var player: Node2D = $"../Player"
+@onready var land_timer: Timer = $LandTimer
 
 @export var speed: float = 300.0
 var direction: int = 1
 var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
-@export var jump_velocity = -400.0
+@export var short_jump: float = -350.0
+@export var high_jump: float = -600.0
+@export var jump_speed: float = 100.0
 var is_dead = false
+var can_jump = false
 @export var enemy_HP: int = 15
 @export var score_value: int = 1000
+
 
 func _ready() -> void:
 	sprite.play("default")
 	defend_timer.timeout.connect(_on_defend_timer_timeout)
+	land_timer.timeout.connect(_on_land_timer_timeout)
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
-		velocity += get_gravity() * delta
-
+		velocity.y += gravity * delta
+	
+	sprite.flip_h = player.global_position.x < global_position.x
+	
+	match current_state:
+		State.INACTIVE:
+			velocity.x = 0
+		State.DEFEND:
+			sprite.play("default")
+			velocity.x = 0
+		State.JUMPSHOT:
+			jump_and_shoot()
+			#move_and_slide()
+		State.RECOVER:
+			recover_state()
+			#if is_on_floor():
+				#sprite.play("land")
+				#velocity.x = 0
+				#land_timer.start()
+	
 	move_and_slide()
 
-func flip() -> void:
-	direction *= -1
+func jump_and_shoot():
+	#shooting part:
+	# Flip the Marker2D's X offset to match the sprite's facing direction
+	var dir = -1 if sprite.flip_h else 1
+	$Marker2D.position.x = abs($Marker2D.position.x) * dir
 	
-	#Flip the sprite
-	$AnimatedSprite2D.flip_h = (direction == -1)
+	var projectile = preload("res://boss_bullet.tscn").instantiate()
+	projectile.direction = dir
+	get_parent().add_child(projectile)
+	projectile.global_position = $Marker2D.global_position
+	
+	var dx: float = player.global_position.x - global_position.x
+	var dir_x: float = sign(dx)
+	if dir_x == 0.0:
+		dir_x = 1.0
+	velocity.y = short_jump
+	velocity.x = dir_x * jump_speed
+	sprite.play("jump")
+	#can_jump = false
+
+	current_state = State.RECOVER
+
+func recover_state():
+	if is_on_floor() and land_timer.is_stopped():
+		sprite.play("land")
+		#land_timer.timeout.connect(_on_land_timer_timeout)
+		velocity.x = 0
+		land_timer.start()
 
 func die():
 	if is_dead == true:
@@ -48,7 +96,7 @@ func die():
 	#$AnimatedSprite2D.play("dead")
 	#$Timer.stop()
 	#wait for animation to finish
-	await $AnimatedSprite2D.animation_finished
+	#await $AnimatedSprite2D.animation_finished
 	queue_free()
 	
 
@@ -59,6 +107,8 @@ func _disabled_collisions():
 
 func _on_defend_timer_timeout() -> void:
 	if current_state == State.DEFEND and not Global.game_over:
+		current_state = State.JUMPSHOT
+		#can_jump = true
 		print("Boss would jump now")
 
 
@@ -67,15 +117,33 @@ func _on_boss_trigger_body_entered(body: Node2D) -> void:
 		return
 
 	current_state = State.DEFEND
+	## Assumes your default sprite artwork faces RIGHT
+	#$AnimatedSprite2D.flip_h = player.global_position.x < global_position.x
 	defend_timer.start()
 	print("Boss activated")
 
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	if area.is_in_group("PBullets"):
-		if enemy_HP <= 1:
-			die()
-		else:
-			enemy_HP -= 1
-			#Make flashing animation here
-			$AnimatedSprite2D/AnimationPlayer.play("hurting")
+		print("Boss detected bullet in ", State.keys()[current_state], " | HP before hit: ", enemy_HP)
+		if current_state == State.DEFEND:
+			defend_timer.start()
+			print("Timer reset!")
+			return
+		elif current_state == State.JUMPSHOT or current_state == State.RECOVER:
+			if enemy_HP <= 1:
+				die()
+			else:
+				enemy_HP -= 1
+				#Make flashing animation here
+				$AnimatedSprite2D/AnimationPlayer.play("hurting")
+
+
+func _on_land_timer_timeout() -> void:
+	if current_state != State.RECOVER or is_dead or Global.game_over:
+		return
+
+	current_state = State.DEFEND
+	sprite.play("default")
+	defend_timer.start()
+	print("LandTimer finished. Boss is defending again.")

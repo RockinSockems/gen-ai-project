@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://i1it65pqy4k2"]
+
+[ext_resource type="Script" uid="uid://ci726qc1bex27" path="res://boss_bullet.gd" id="1_rcspk"]
+[ext_resource type="Texture2D" uid="uid://cxqrg2xwsm170" path="res://Art/Three-Frame Pixel Plasma Projectile.png" id="1_ybu4u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rcspk"]
+atlas = ExtResource("1_ybu4u")
+region = Rect2(0, 0, 724, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6o4xk"]
+atlas = ExtResource("1_ybu4u")
+region = Rect2(724, 0, 724, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5bfr7"]
+atlas = ExtResource("1_ybu4u")
+region = Rect2(1448, 0, 724, 724)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dldsr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rcspk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6o4xk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5bfr7")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wvgxr"]
+radius = 147.57372
+
+[node name="boss_bullet" type="Area2D" unique_id=1744105679 groups=["BBullets"]]
+scale = Vector2(0.27, 0.27)
+script = ExtResource("1_rcspk")
+speed = 150.0
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=526687245]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_dldsr")
+frame_progress = 0.40978295
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1145564240]
+position = Vector2(-12, 11)
+shape = SubResource("CircleShape2D_wvgxr")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

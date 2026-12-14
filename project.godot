@@ -46,6 +46,7 @@ Enemies=""
 PBullets=""
 win=""
 Player=""
+BBullets=""
 
 [input]
 
