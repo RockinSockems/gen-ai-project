@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bpi4tr3ldrlmf" path="res://Art/level_goal.png" id="5_1ainy"]
 [ext_resource type="Script" uid="uid://bd6fa4bynj8d0" path="res://goal.gd" id="5_n6hdu"]
 [ext_resource type="PackedScene" uid="uid://nor5opo31tu" path="res://checkpoint.tscn" id="6_1ainy"]
+[ext_resource type="AudioStream" uid="uid://dlpajboj4woqs" path="res://SFX/11_goal_appear.wav" id="7_8b0r0"]
 [ext_resource type="PackedScene" uid="uid://c1sntu14shltg" path="res://flying_enemy.tscn" id="7_n6hdu"]
 [ext_resource type="PackedScene" uid="uid://l0hrmpopddd8" path="res://moving_platform_1.tscn" id="8_km5ld"]
 [ext_resource type="PackedScene" uid="uid://bbdccye20wao4" path="res://big_moving_platform.tscn" id="9_i2t4f"]
@@ -29,7 +30,7 @@ tile_map_data = PackedByteArray("AAAAAAAAAAAAAAEAAAAAAAEAAAAAAAEAAAAAAAIAAAAAAAE
 tile_set = ExtResource("1_8cye3")
 
 [node name="Player" parent="." unique_id=1516480635 instance=ExtResource("2_vonw3")]
-position = Vector2(84, 487)
+position = Vector2(89, 488)
 
 [node name="patrolEnemy" parent="." unique_id=204770301 instance=ExtResource("3_oi3di")]
 position = Vector2(1244, 257)
@@ -103,6 +104,9 @@ texture = ExtResource("5_1ainy")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Goal" unique_id=1710044961]
 position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_dldsr")
+
+[node name="Goal_SFX" type="AudioStreamPlayer2D" parent="Goal" unique_id=2120953889]
+stream = ExtResource("7_8b0r0")
 
 [node name="Checkpoint" parent="." unique_id=548258101 instance=ExtResource("6_1ainy")]
 position = Vector2(1936, 261)

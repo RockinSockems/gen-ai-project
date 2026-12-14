@@ -21,6 +21,9 @@ var patrol_height: float
 
 @onready var player: Node2D = $"../Player"
 @onready var wall_checker: RayCast2D = $WallChecker
+@onready var hit_sfx: AudioStreamPlayer2D = $Sounds/HitSFX
+@onready var dead_sfx: AudioStreamPlayer2D = $Sounds/DeadSFX
+@onready var dive_sfx: AudioStreamPlayer2D = $Sounds/DiveSFX
 
 func _physics_process(delta: float) -> void:
 	var distance_to_player := global_position.distance_to(player.global_position)
@@ -46,6 +49,8 @@ func _physics_process(delta: float) -> void:
 	
 	if current_state == State.Attack:
 		$AnimatedSprite2D.play("Dive")
+		dive_sfx.play()
+		#TODO: Fix the dive sfx playing every frame
 		var player_direction = (player.global_position - global_position).normalized()
 		velocity = (velocity + player_direction * acceleration * delta).limit_length(max_speed)
 		move_and_slide()
@@ -88,6 +93,7 @@ func die():
 	set_process(false)
 	Global.add_score(score_value)
 	$AnimatedSprite2D.play("dead")
+	dead_sfx.play()
 	$Timer.stop()
 	$AttackCooldown.stop()
 	#wait for animation to finish
@@ -109,6 +115,7 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		die()
 	else:
 		enemy_HP -= 1
+		hit_sfx.play()
 		#Make flashing animation here
 		$AnimatedSprite2D/AnimationPlayer.play("hurting")
 

@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://cmojkrq64awml" path="res://flying_enemy.gd" id="1_2t4jl"]
 [ext_resource type="Texture2D" uid="uid://c8ijbayujd62u" path="res://Art/flying_enemy_spritesheet.svg" id="1_yp6i7"]
 [ext_resource type="Texture2D" uid="uid://bnmnoqhp23wl7" path="res://Art/enemy_explosion.svg" id="3_ve0v3"]
+[ext_resource type="AudioStream" uid="uid://cqi4ueljc1e47" path="res://SFX/04_enemy_hit.wav" id="4_6ph6s"]
+[ext_resource type="AudioStream" uid="uid://0fnmt14r44u2" path="res://SFX/05_enemy_die.wav" id="5_hdbr1"]
+[ext_resource type="AudioStream" uid="uid://bfun45brqsq4t" path="res://SFX/06_flying_enemy_dive.wav" id="6_h68hl"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pw8eh"]
 radius = 16.492422
@@ -131,7 +134,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_2t4jl"]
 resource_name = "hurting"
-length = 0.39999999999999997
+length = 0.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -214,6 +217,19 @@ target_position = Vector2(1.0000004, 7)
 
 [node name="AttackCooldown" type="Timer" parent="." unique_id=1325288569]
 one_shot = true
+
+[node name="Sounds" type="Node2D" parent="." unique_id=1237413047]
+
+[node name="HitSFX" type="AudioStreamPlayer2D" parent="Sounds" unique_id=840420938]
+stream = ExtResource("4_6ph6s")
+
+[node name="DeadSFX" type="AudioStreamPlayer2D" parent="Sounds" unique_id=689071513]
+stream = ExtResource("5_hdbr1")
+
+[node name="DiveSFX" type="AudioStreamPlayer2D" parent="Sounds" unique_id=1964610721]
+stream = ExtResource("6_h68hl")
+volume_db = -25.271
+max_distance = 994.0
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

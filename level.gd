@@ -1,5 +1,6 @@
 extends Node2D
 
+@onready var goal_sfx: AudioStreamPlayer2D = $Goal/Goal_SFX
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -14,4 +15,5 @@ func _process(delta: float) -> void:
 
 func _on_boss_defeated() -> void:
 	$Goal.show()
+	goal_sfx.play()
 	$Goal.set_deferred("monitorable", true)

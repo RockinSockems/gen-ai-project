@@ -26,6 +26,11 @@ var is_dead = false
 var can_jump = false
 @export var enemy_HP: int = 15
 @export var score_value: int = 1000
+@onready var alert_sfx: AudioStreamPlayer2D = $Sounds/AlertSFX
+@onready var jump_sfx: AudioStreamPlayer2D = $Sounds/JumpSFX
+@onready var shoot_sfx: AudioStreamPlayer2D = $Sounds/ShootSFX
+@onready var dead_sfx: AudioStreamPlayer2D = $Sounds/DeadSFX
+@onready var hit_sfx: AudioStreamPlayer2D = $Sounds/HitSFX
 
 
 func _ready() -> void:
@@ -68,6 +73,7 @@ func jump_and_shoot():
 	projectile.direction = dir
 	get_parent().add_child(projectile)
 	projectile.global_position = $Marker2D.global_position
+	shoot_sfx.play()
 	
 	#jumping
 	var dx: float = player.global_position.x - global_position.x
@@ -90,6 +96,7 @@ func jump_and_shoot():
 		velocity.y = short_jump
 	velocity.x = dir_x * jump_speed
 	sprite.play("jump")
+	jump_sfx.play()
 	#can_jump = false
 
 	current_state = State.RECOVER
@@ -111,7 +118,7 @@ func die():
 	set_process(false)
 	Global.add_score(score_value)
 	sprite.play("dead")
-	#$Timer.stop()
+	dead_sfx.play()
 	#wait for animation to finish
 	await sprite.animation_finished
 	defeated.emit()
@@ -133,7 +140,7 @@ func _on_defend_timer_timeout() -> void:
 func _on_boss_trigger_body_entered(body: Node2D) -> void:
 	if current_state != State.INACTIVE or not body.is_in_group("Player"):
 		return
-
+	alert_sfx.play()
 	current_state = State.DEFEND
 	## Assumes your default sprite artwork faces RIGHT
 	#$AnimatedSprite2D.flip_h = player.global_position.x < global_position.x
@@ -155,6 +162,7 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 			die()
 		else:
 			enemy_HP -= 1
+			hit_sfx.play()
 			#Make flashing animation here
 			$AnimatedSprite2D/AnimationPlayer.play("hurting")
 

@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://r3kak1vn2okj" path="res://Art/checkpoint_beacon.png" id="1_luqgl"]
 [ext_resource type="Script" uid="uid://btgvh4da7yyod" path="res://checkpoint.gd" id="1_r6hke"]
+[ext_resource type="AudioStream" uid="uid://c7yn671gft8nf" path="res://SFX/12_checkpoint_activate.wav" id="3_tnhlw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_81bv6"]
 size = Vector2(35, 49)
@@ -16,5 +17,8 @@ texture = ExtResource("1_luqgl")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=249796996]
 position = Vector2(1.5, 3.5)
 shape = SubResource("RectangleShape2D_81bv6")
+
+[node name="Touched" type="AudioStreamPlayer2D" parent="." unique_id=1268743041]
+stream = ExtResource("3_tnhlw")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
