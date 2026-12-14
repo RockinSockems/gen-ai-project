@@ -15,6 +15,7 @@ var current_state: State = State.INACTIVE
 @onready var player: Node2D = $"../Player"
 @onready var land_timer: Timer = $LandTimer
 
+@export var jump_distance_threshold: float = 300.0
 @export var speed: float = 300.0
 var direction: int = 1
 var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
@@ -68,11 +69,25 @@ func jump_and_shoot():
 	get_parent().add_child(projectile)
 	projectile.global_position = $Marker2D.global_position
 	
+	#jumping
 	var dx: float = player.global_position.x - global_position.x
 	var dir_x: float = sign(dx)
 	if dir_x == 0.0:
 		dir_x = 1.0
-	velocity.y = high_jump
+	#velocity.y = high_jump
+	#velocity.x = dir_x * jump_speed
+	
+	var distance = abs(player.global_position.x - global_position.x)
+	var high_jump_chance: float
+	if distance > jump_distance_threshold:
+		high_jump_chance = 0.2
+	else:
+		high_jump_chance = 0.8
+
+	if randf() < high_jump_chance:
+		velocity.y = high_jump
+	else:
+		velocity.y = short_jump
 	velocity.x = dir_x * jump_speed
 	sprite.play("jump")
 	#can_jump = false
@@ -95,10 +110,10 @@ func die():
 	set_physics_process(false)
 	set_process(false)
 	Global.add_score(score_value)
-	#$AnimatedSprite2D.play("dead")
+	sprite.play("dead")
 	#$Timer.stop()
 	#wait for animation to finish
-	#await $AnimatedSprite2D.animation_finished
+	await sprite.animation_finished
 	defeated.emit()
 	queue_free()
 	

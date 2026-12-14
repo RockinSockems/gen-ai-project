@@ -94,19 +94,11 @@ func _on_quit_pressed() -> void:
 func _on_player_run_ended(won: bool) -> void:
 	show_menu(&"Win" if won else &"GameOver")
 
-#func _on_back_to_title_pressed() -> void:
-	#Global.reset_values()
-	#Global.checkpoints.clear()
-#
-	#var error := get_tree().reload_current_scene()
-	#if error != OK:
-		#push_error("Could not reload Main: %s" % error_string(error))
-
-#TODO: Make retry retry at the checkpoints
 
 func _reload_run(skip_title: bool) -> void:
 	Global.reset_values()
-	#Global.checkpoints.clear()
+	if not skip_title:
+		Global.checkpoints.clear()
 	Global.skip_title_on_reload = skip_title
 
 	var error := get_tree().reload_current_scene()
