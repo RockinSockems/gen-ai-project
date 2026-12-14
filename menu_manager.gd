@@ -94,8 +94,14 @@ func _on_quit_pressed() -> void:
 func _on_player_run_ended(won: bool) -> void:
 	show_menu(&"Win" if won else &"GameOver")
 
-
 func _reload_run(skip_title: bool) -> void:
+	_reload_run_deferred.call_deferred(skip_title)
+
+func _reload_run_deferred(skip_title: bool) -> void:
+	var tree := get_tree()
+	var was_paused := tree.paused
+	tree.paused = false
+	
 	Global.reset_values()
 	if not skip_title:
 		Global.checkpoints.clear()
@@ -103,6 +109,7 @@ func _reload_run(skip_title: bool) -> void:
 
 	var error := get_tree().reload_current_scene()
 	if error != OK:
+		tree.paused = was_paused
 		Global.skip_title_on_reload = false
 		push_error("Could not reload Main: %s" % error_string(error))
 

@@ -35,8 +35,8 @@ var can_jump = false
 
 func _ready() -> void:
 	sprite.play("default")
-	defend_timer.timeout.connect(_on_defend_timer_timeout)
-	land_timer.timeout.connect(_on_land_timer_timeout)
+	#defend_timer.timeout.connect(_on_defend_timer_timeout)
+	#land_timer.timeout.connect(_on_land_timer_timeout)
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
