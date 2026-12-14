@@ -10,6 +10,12 @@ signal run_ended(won: bool)
 @onready var camera: Camera2D = $Camera2D
 @onready var hazard_detector: Area2D = $HazardDetector
 
+@onready var jump_sfx: AudioStreamPlayer2D = $Sounds/Jump
+@onready var die_sfx: AudioStreamPlayer2D = $Sounds/Die
+@onready var shoot_sfx: AudioStreamPlayer2D = $Sounds/Shoot
+@onready var hurt_sfx: AudioStreamPlayer2D = $Sounds/Hurt_SFX
+
+
 var hurting = false
 var in_enemy = false
 var endGame = false
@@ -38,6 +44,7 @@ func _physics_process(delta: float) -> void:
 		# Handle jump.
 		if Input.is_action_just_pressed("jump") and is_on_floor():
 			velocity.y = JUMP_VELOCITY
+			jump_sfx.play()
 
 		# Get the input direction and handle the movement/deceleration.
 		# As good practice, you should replace UI actions with custom gameplay actions.
@@ -69,6 +76,7 @@ func _input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	if Global.health <= 0:
+		#die_sfx.play()
 		game_end()
 		#await get_tree().create_timer(1.0).timeout
 		#Global.reset_values()
@@ -106,7 +114,7 @@ func shoot():
 		projectile.direction = dir
 		get_parent().add_child(projectile)
 		projectile.global_position = $Marker2D.global_position
-		
+		shoot_sfx.play()
 		await get_tree().create_timer(fire_rate).timeout
 		can_shoot = true
 		is_shooting = false
@@ -125,6 +133,7 @@ func player_hit(enemy: Node2D) -> void:
 
 	hurting = true
 	hurt_anim.play("hurting")
+	hurt_sfx.play()
 	$HurtTimer.start()
 	Global.health -= 1
 
@@ -140,15 +149,19 @@ func game_end():
 		call_deferred("_disabled_collisions")
 		# Prevent multiple triggers during the same frame
 		hazard_detector.set_deferred("monitoring", false)
+		endGame = true
 		if Global.game_win != true:
 			$AnimatedSprite2D.play("dead")
+			die_sfx.play()
+			await die_sfx.finished
 		$GameEndEffect/AnimationPlayer.play("end")
 		#await $GameEndEffect/AnimationPlayer.animation_finished
-		endGame = true
+		#endGame = true
 		run_ended.emit(Global.game_win)
 	#await get_tree().create_timer(1.0).timeout
 	return
 	
+#TODO: death sound doesn't fully play when killed by enemies
 
 func _disabled_collisions():
 	$CollisionShape2D.disabled = true

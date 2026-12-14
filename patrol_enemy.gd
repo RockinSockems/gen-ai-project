@@ -11,6 +11,9 @@ var is_dead = false
 
 @onready var floor_checker: RayCast2D = $FloorChecker
 #@onready var sprite: Sprite2D = $AnimatedSprite2D
+@onready var hit_sfx: AudioStreamPlayer2D = $Sounds/HitSFX
+@onready var dead_sfx: AudioStreamPlayer2D = $Sounds/DeadSFX
+
 
 
 func _physics_process(delta: float) -> void:
@@ -57,6 +60,7 @@ func die():
 	set_process(false)
 	Global.add_score(score_value)
 	$AnimatedSprite2D.play("dead")
+	dead_sfx.play()
 	$Timer.stop()
 	#wait for animation to finish
 	await $AnimatedSprite2D.animation_finished
@@ -68,14 +72,16 @@ func _disabled_collisions():
 		if child is CollisionShape2D:
 			child.disabled = true
 
-#TODO: Fix the bullet not properly colliding with the enemy when its turned around.
-#TODO: Fix the score getting added when the enemies get cleared/deleted when the goal is touched
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
-	if area.is_in_group("PBullets"):
-		if enemy_HP <= 1:
-			die()
-		else:
-			enemy_HP -= 1
-			#Make flashing animation here
-			$AnimatedSprite2D/AnimationPlayer.play("hurting")
+	if is_dead or not area.is_in_group("PBullets") or area.is_queued_for_deletion():
+		return
+
+	area.queue_free()
+	if enemy_HP <= 1:
+		die()
+	else:
+		enemy_HP -= 1
+		hit_sfx.play()
+		#Make flashing animation here
+		$AnimatedSprite2D/AnimationPlayer.play("hurting")

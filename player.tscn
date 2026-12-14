@@ -8,6 +8,10 @@
 [ext_resource type="Texture2D" uid="uid://dqdq7yvlmgcax" path="res://Art/player_walk_2.png" id="5_nvl01"]
 [ext_resource type="Texture2D" uid="uid://3fp86ky6nxbv" path="res://Art/player_walk_3.png" id="6_ivps1"]
 [ext_resource type="Texture2D" uid="uid://csdtufvl3q51j" path="res://Art/player_walk_4.png" id="7_urp6f"]
+[ext_resource type="AudioStream" uid="uid://cjmei1ybg4npq" path="res://SFX/01_player_jump.wav" id="9_nvl01"]
+[ext_resource type="AudioStream" uid="uid://du1d7016j3qlh" path="res://SFX/02_player_shoot.wav" id="10_ivps1"]
+[ext_resource type="AudioStream" uid="uid://bq318aulh6g8c" path="res://SFX/03_player_die.wav" id="11_urp6f"]
+[ext_resource type="AudioStream" uid="uid://ciqn1ba7jmqvx" path="res://SFX/13_player_hurt.wav" id="12_ivps1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wvgxr"]
 size = Vector2(38, 66)
@@ -191,7 +195,7 @@ _data = {
 [node name="Player" type="CharacterBody2D" unique_id=1516480635 groups=["Player"]]
 z_index = 5
 script = ExtResource("1_1jxqw")
-fire_rate = 0.26
+fire_rate = 0.22
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=338857953]
 position = Vector2(0, 2)
@@ -256,6 +260,20 @@ collision_mask = 4
 position = Vector2(0, 3)
 shape = SubResource("RectangleShape2D_1jxqw")
 debug_color = Color(0.98858386, 0, 0.3047768, 0.41960785)
+
+[node name="Sounds" type="Node2D" parent="." unique_id=1476020281]
+
+[node name="Jump" type="AudioStreamPlayer2D" parent="Sounds" unique_id=469905828]
+stream = ExtResource("9_nvl01")
+
+[node name="Shoot" type="AudioStreamPlayer2D" parent="Sounds" unique_id=1799309671]
+stream = ExtResource("10_ivps1")
+
+[node name="Die" type="AudioStreamPlayer2D" parent="Sounds" unique_id=446625775]
+stream = ExtResource("11_urp6f")
+
+[node name="Hurt_SFX" type="AudioStreamPlayer2D" parent="Sounds" unique_id=707700548]
+stream = ExtResource("12_ivps1")
 
 [connection signal="timeout" from="HurtTimer" to="." method="_on_hurt_timer_timeout"]
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]

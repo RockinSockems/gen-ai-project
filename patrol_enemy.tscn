@@ -3,6 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://doneagbifhcaw" path="res://Art/enemy_patrol_walk.svg" id="1_b4kdf"]
 [ext_resource type="Script" uid="uid://dhfmxttxj6fuf" path="res://patrol_enemy.gd" id="1_e1ywl"]
 [ext_resource type="Texture2D" uid="uid://bnmnoqhp23wl7" path="res://Art/enemy_explosion.svg" id="2_7i1na"]
+[ext_resource type="AudioStream" uid="uid://cqi4ueljc1e47" path="res://SFX/04_enemy_hit.wav" id="4_x8xim"]
+[ext_resource type="AudioStream" uid="uid://0fnmt14r44u2" path="res://SFX/05_enemy_die.wav" id="5_xcrep"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wvgxr"]
 size = Vector2(35, 61)
@@ -185,6 +187,14 @@ autostart = true
 position = Vector2(0.5, -2)
 shape = SubResource("RectangleShape2D_e1ywl")
 debug_color = Color(0.95353204, 0.18371597, 0.30403778, 0.41960785)
+
+[node name="Sounds" type="Node2D" parent="." unique_id=1719049126]
+
+[node name="HitSFX" type="AudioStreamPlayer2D" parent="Sounds" unique_id=2118648362]
+stream = ExtResource("4_x8xim")
+
+[node name="DeadSFX" type="AudioStreamPlayer2D" parent="Sounds" unique_id=662933480]
+stream = ExtResource("5_xcrep")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

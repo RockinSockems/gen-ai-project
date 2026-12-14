@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+signal defeated
+
 enum State {
 	INACTIVE,
 	DEFEND,
@@ -13,6 +15,7 @@ var current_state: State = State.INACTIVE
 @onready var player: Node2D = $"../Player"
 @onready var land_timer: Timer = $LandTimer
 
+@export var jump_distance_threshold: float = 300.0
 @export var speed: float = 300.0
 var direction: int = 1
 var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
@@ -23,6 +26,11 @@ var is_dead = false
 var can_jump = false
 @export var enemy_HP: int = 15
 @export var score_value: int = 1000
+@onready var alert_sfx: AudioStreamPlayer2D = $Sounds/AlertSFX
+@onready var jump_sfx: AudioStreamPlayer2D = $Sounds/JumpSFX
+@onready var shoot_sfx: AudioStreamPlayer2D = $Sounds/ShootSFX
+@onready var dead_sfx: AudioStreamPlayer2D = $Sounds/DeadSFX
+@onready var hit_sfx: AudioStreamPlayer2D = $Sounds/HitSFX
 
 
 func _ready() -> void:
@@ -65,14 +73,30 @@ func jump_and_shoot():
 	projectile.direction = dir
 	get_parent().add_child(projectile)
 	projectile.global_position = $Marker2D.global_position
+	shoot_sfx.play()
 	
+	#jumping
 	var dx: float = player.global_position.x - global_position.x
 	var dir_x: float = sign(dx)
 	if dir_x == 0.0:
 		dir_x = 1.0
-	velocity.y = short_jump
+	#velocity.y = high_jump
+	#velocity.x = dir_x * jump_speed
+	
+	var distance = abs(player.global_position.x - global_position.x)
+	var high_jump_chance: float
+	if distance > jump_distance_threshold:
+		high_jump_chance = 0.2
+	else:
+		high_jump_chance = 0.8
+
+	if randf() < high_jump_chance:
+		velocity.y = high_jump
+	else:
+		velocity.y = short_jump
 	velocity.x = dir_x * jump_speed
 	sprite.play("jump")
+	jump_sfx.play()
 	#can_jump = false
 
 	current_state = State.RECOVER
@@ -93,10 +117,11 @@ func die():
 	set_physics_process(false)
 	set_process(false)
 	Global.add_score(score_value)
-	#$AnimatedSprite2D.play("dead")
-	#$Timer.stop()
+	sprite.play("dead")
+	dead_sfx.play()
 	#wait for animation to finish
-	#await $AnimatedSprite2D.animation_finished
+	await sprite.animation_finished
+	defeated.emit()
 	queue_free()
 	
 
@@ -115,7 +140,7 @@ func _on_defend_timer_timeout() -> void:
 func _on_boss_trigger_body_entered(body: Node2D) -> void:
 	if current_state != State.INACTIVE or not body.is_in_group("Player"):
 		return
-
+	alert_sfx.play()
 	current_state = State.DEFEND
 	## Assumes your default sprite artwork faces RIGHT
 	#$AnimatedSprite2D.flip_h = player.global_position.x < global_position.x
@@ -124,19 +149,22 @@ func _on_boss_trigger_body_entered(body: Node2D) -> void:
 
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
-	if area.is_in_group("PBullets"):
-		print("Boss detected bullet in ", State.keys()[current_state], " | HP before hit: ", enemy_HP)
-		if current_state == State.DEFEND:
-			defend_timer.start()
-			print("Timer reset!")
-			return
-		elif current_state == State.JUMPSHOT or current_state == State.RECOVER:
-			if enemy_HP <= 1:
-				die()
-			else:
-				enemy_HP -= 1
-				#Make flashing animation here
-				$AnimatedSprite2D/AnimationPlayer.play("hurting")
+	if is_dead or not area.is_in_group("PBullets") or area.is_queued_for_deletion():
+		return
+	area.queue_free()
+	print("Boss detected bullet in ", State.keys()[current_state], " | HP before hit: ", enemy_HP)
+	if current_state == State.DEFEND:
+		defend_timer.start()
+		print("Timer reset!")
+		return
+	elif current_state == State.JUMPSHOT or current_state == State.RECOVER:
+		if enemy_HP <= 1:
+			die()
+		else:
+			enemy_HP -= 1
+			hit_sfx.play()
+			#Make flashing animation here
+			$AnimatedSprite2D/AnimationPlayer.play("hurting")
 
 
 func _on_land_timer_timeout() -> void:
