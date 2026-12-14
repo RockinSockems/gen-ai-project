@@ -42,7 +42,7 @@ enemy_HP = 5
 position = Vector2(1418, 106)
 collision_layer = 2
 collision_mask = 2
-enemy_HP = 2
+enemy_HP = 3
 
 [node name="patrolEnemy3" parent="." unique_id=1520884902 instance=ExtResource("3_oi3di")]
 position = Vector2(6606, -231)
@@ -60,37 +60,37 @@ enemy_HP = 2
 position = Vector2(9366, -38)
 collision_layer = 2
 collision_mask = 2
-enemy_HP = 2
+enemy_HP = 3
 
 [node name="patrolEnemy6" parent="." unique_id=1477604048 instance=ExtResource("3_oi3di")]
 position = Vector2(9264, -40)
 collision_layer = 2
 collision_mask = 2
-enemy_HP = 2
+enemy_HP = 3
 
 [node name="patrolEnemy7" parent="." unique_id=925380658 instance=ExtResource("3_oi3di")]
 position = Vector2(9985, -40)
 collision_layer = 2
 collision_mask = 2
-enemy_HP = 2
+enemy_HP = 3
 
 [node name="patrolEnemy9" parent="." unique_id=20865450 instance=ExtResource("3_oi3di")]
 position = Vector2(10568, -40)
 collision_layer = 2
 collision_mask = 2
-enemy_HP = 2
+enemy_HP = 3
 
 [node name="patrolEnemy10" parent="." unique_id=1486290208 instance=ExtResource("3_oi3di")]
 position = Vector2(10455, -40)
 collision_layer = 2
 collision_mask = 2
-enemy_HP = 2
+enemy_HP = 3
 
 [node name="patrolEnemy8" parent="." unique_id=1682681538 instance=ExtResource("3_oi3di")]
 position = Vector2(9896, -40)
 collision_layer = 2
 collision_mask = 2
-enemy_HP = 2
+enemy_HP = 3
 
 [node name="Goal" type="Area2D" parent="." unique_id=363613491 groups=["win"]]
 position = Vector2(15114, 3334)
