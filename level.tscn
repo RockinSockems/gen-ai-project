@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://cr75wyelhv2hs"]
 
 [ext_resource type="TileSet" uid="uid://mcpca1ffanbf" path="res://Art/main_tile_set.tres" id="1_8cye3"]
+[ext_resource type="Script" uid="uid://bxhqi0cmgrxhw" path="res://level.gd" id="1_aicyk"]
 [ext_resource type="PackedScene" uid="uid://c3ae2x5mwevpo" path="res://player.tscn" id="2_vonw3"]
 [ext_resource type="PackedScene" uid="uid://dnqbp0gi63a25" path="res://patrol_enemy.tscn" id="3_oi3di"]
 [ext_resource type="Texture2D" uid="uid://bpi4tr3ldrlmf" path="res://Art/level_goal.png" id="5_1ainy"]
@@ -19,6 +20,7 @@ size = Vector2(24, 53)
 size = Vector2(26, 827)
 
 [node name="LevelRoot" type="Node2D" unique_id=2030895170]
+script = ExtResource("1_aicyk")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1688704883]
 texture_filter = 1
@@ -27,7 +29,7 @@ tile_map_data = PackedByteArray("AAAAAAAAAAAAAAEAAAAAAAEAAAAAAAEAAAAAAAIAAAAAAAE
 tile_set = ExtResource("1_8cye3")
 
 [node name="Player" parent="." unique_id=1516480635 instance=ExtResource("2_vonw3")]
-position = Vector2(13364, 3076)
+position = Vector2(13333, 3078)
 
 [node name="patrolEnemy" parent="." unique_id=204770301 instance=ExtResource("3_oi3di")]
 position = Vector2(1244, 257)
@@ -351,4 +353,5 @@ metadata/_edit_group_ = true
 position = Vector2(-3, -143.5)
 shape = SubResource("RectangleShape2D_wvgxr")
 
+[connection signal="defeated" from="Boss" to="." method="_on_boss_defeated"]
 [connection signal="body_entered" from="BossTrigger" to="Boss" method="_on_boss_trigger_body_entered"]

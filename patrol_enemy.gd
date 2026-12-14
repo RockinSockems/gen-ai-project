@@ -72,10 +72,13 @@ func _disabled_collisions():
 #TODO: Fix the score getting added when the enemies get cleared/deleted when the goal is touched
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
-	if area.is_in_group("PBullets"):
-		if enemy_HP <= 1:
-			die()
-		else:
-			enemy_HP -= 1
-			#Make flashing animation here
-			$AnimatedSprite2D/AnimationPlayer.play("hurting")
+	if is_dead or not area.is_in_group("PBullets") or area.is_queued_for_deletion():
+		return
+
+	area.queue_free()
+	if enemy_HP <= 1:
+		die()
+	else:
+		enemy_HP -= 1
+		#Make flashing animation here
+		$AnimatedSprite2D/AnimationPlayer.play("hurting")

@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+signal defeated
+
 enum State {
 	INACTIVE,
 	DEFEND,
@@ -70,7 +72,7 @@ func jump_and_shoot():
 	var dir_x: float = sign(dx)
 	if dir_x == 0.0:
 		dir_x = 1.0
-	velocity.y = short_jump
+	velocity.y = high_jump
 	velocity.x = dir_x * jump_speed
 	sprite.play("jump")
 	#can_jump = false
@@ -97,6 +99,7 @@ func die():
 	#$Timer.stop()
 	#wait for animation to finish
 	#await $AnimatedSprite2D.animation_finished
+	defeated.emit()
 	queue_free()
 	
 
@@ -124,19 +127,21 @@ func _on_boss_trigger_body_entered(body: Node2D) -> void:
 
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
-	if area.is_in_group("PBullets"):
-		print("Boss detected bullet in ", State.keys()[current_state], " | HP before hit: ", enemy_HP)
-		if current_state == State.DEFEND:
-			defend_timer.start()
-			print("Timer reset!")
-			return
-		elif current_state == State.JUMPSHOT or current_state == State.RECOVER:
-			if enemy_HP <= 1:
-				die()
-			else:
-				enemy_HP -= 1
-				#Make flashing animation here
-				$AnimatedSprite2D/AnimationPlayer.play("hurting")
+	if is_dead or not area.is_in_group("PBullets") or area.is_queued_for_deletion():
+		return
+	area.queue_free()
+	print("Boss detected bullet in ", State.keys()[current_state], " | HP before hit: ", enemy_HP)
+	if current_state == State.DEFEND:
+		defend_timer.start()
+		print("Timer reset!")
+		return
+	elif current_state == State.JUMPSHOT or current_state == State.RECOVER:
+		if enemy_HP <= 1:
+			die()
+		else:
+			enemy_HP -= 1
+			#Make flashing animation here
+			$AnimatedSprite2D/AnimationPlayer.play("hurting")
 
 
 func _on_land_timer_timeout() -> void:
